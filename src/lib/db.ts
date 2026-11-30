@@ -1,4 +1,4 @@
-import { neon } from "@neondatabase/serverless";
+import postgres from "postgres";
 import { randomUUID } from "crypto";
 import { events as seedEvents, fieldStories as seedFieldStories, products as seedProducts, galleryImages as seedGalleryImages, type Event, type EventTemplate, type FieldStory, type GalleryImage, IMAGE_POSITIONS, type ImagePosition, normalizeSizes, type Product, sizeInStock, testimonials as seedTestimonials, type Testimonial } from "./data";
 import { SITE_NAME } from "./site";
@@ -6,8 +6,19 @@ import type { CheckoutCustomer, CheckoutItem, OrderRecord, OrderSummary, PricedO
 
 export type { Testimonial };
 
+/**
+ * A plain Postgres-wire-protocol client, not a provider-specific one, so the
+ * same code works against Neon or Supabase (or anything else) depending on
+ * what DATABASE_URL points at. `prepare: false` because a transaction-mode
+ * pooler (pgbouncer-style, what both Neon and Supabase put in front of their
+ * connection strings) hands out a different backend connection per
+ * transaction, which breaks prepared statement reuse.
+ */
+let client: ReturnType<typeof postgres> | null | undefined;
 function sql() {
-	return process.env.DATABASE_URL ? neon(process.env.DATABASE_URL) : null;
+	if (client !== undefined) return client;
+	client = process.env.DATABASE_URL ? postgres(process.env.DATABASE_URL, { prepare: false, ssl: "require" }) : null;
+	return client;
 }
 
 const productFallbackImage = "/vot-logo-original.png";

@@ -12,7 +12,6 @@
     "verify:paypal": "node --env-file=.env.local scripts/verify-paypal.mjs"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.1.0",
     "@paypal/react-paypal-js": "^10.3.0",
     "@phosphor-icons/react": "^2.1.10",
     "@vercel/blob": "^2.7.0",
@@ -20,6 +19,7 @@
     "jose": "^6.2.8",
     "next": "16.3.0",
     "nodemailer": "^9.0.5",
+    "postgres": "^4.2.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "zod": "^4.4.3"
