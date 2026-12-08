@@ -10,7 +10,7 @@ const uploads = "/wp-content/uploads";
 type Opportunity = {
 	title: string;
 	/** What the partnership costs, from the 2027 sponsor flyer. */
-	/** Shown on program partnerships only; a signature experience's total cost is not public. */
+	/** A label such as "Custom sponsorship", never a dollar total: those are not public. */
 	price?: string;
 	/** The month the trip runs, zero-based, where it repeats on a known month. */
 	month?: number;
@@ -57,11 +57,10 @@ const signatureOpportunities: Opportunity[] = [
 	},
 ];
 
-/** Program partnerships, from the 2027 sponsor flyer, and the recurring events it does not price. */
+/** Program partnerships, from the 2027 sponsor flyer, and the recurring events it does not list. */
 const programOpportunities: Opportunity[] = [
 	{
 		title: "White River Arkansas Trout Experience",
-		price: "$4,000",
 		month: 7,
 		monthLabel: "August",
 		image: `${uploads}/2026/09/fishing/fishing-04.jpg`,
@@ -71,7 +70,6 @@ const programOpportunities: Opportunity[] = [
 	},
 	{
 		title: "Missouri Turkey Hunt",
-		price: "$3,000–$4,000",
 		month: 3,
 		monthLabel: "April",
 		image: `${uploads}/2026/09/mo-turkey/underway-02.jpg`,
@@ -81,7 +79,6 @@ const programOpportunities: Opportunity[] = [
 	},
 	{
 		title: "Flint Hills Kansas Turkey Hunt",
-		price: "$3,000–$4,000",
 		month: 4,
 		monthLabel: "May",
 		image: `${uploads}/2026/09/flint-hills/recap-04.jpg`,

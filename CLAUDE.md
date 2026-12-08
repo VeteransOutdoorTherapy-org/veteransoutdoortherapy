@@ -93,7 +93,7 @@ The framework carries grant and program-management language: safety first, quali
 
 - Never tell a participant the organization covers their personal costs. No "no trip fee", "we pay your gas", "we'll get you gear", "selected applicants pay nothing", and no "fully funded" anywhere an applicant reads it.
 - Do not overcorrect with statements of what the applicant owes. In applicant copy, say nothing about money and talk about the experience.
-- A signature experience's total cost is not public: its sponsorship card names what it covers and when it runs, never the dollar total. The partner levels' prices are public.
+- No experience's or program's dollar total is public: its sponsorship card names what it covers and when it runs, never a total. Only the partner levels' prices are public.
 - Donor and sponsor copy may say what a gift pays for: tags, licenses, lodging, meals, guides, gear that stays with the program, fuel for the trucks and boats. Describe what the gift makes possible ("holds a place in the field for a Veteran"), not what the participant avoids paying. Never name the cancellation cost publicly.
 
 ## No filler
