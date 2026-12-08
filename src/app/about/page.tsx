@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MissionFilm } from "@/components/mission-film";
 import { missionLong } from "@/lib/data";
-import { breadcrumbSchema, pageMetadata } from "@/lib/site";
+import { breadcrumbSchema, pageMetadata, SITE_NAME } from "@/lib/site";
 import { HeroCollage } from "@/components/hero-collage";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -28,9 +28,34 @@ const pathway = [
 	},
 ];
 
+const activities = [
+	"Archery and hunting",
+	"Horseback riding and horsemanship",
+	"Fishing",
+	"Hiking and expeditions",
+	"Mentorship through service",
+];
+
+/** How one activity can grow, a step for each stage. */
+const examples = [
+	{ activity: "Archery", steps: ["Fundamentals", "TAC / 3D shoots", "Hunts", "Mentor"] },
+	{ activity: "Horseback riding", steps: ["Horsemanship", "Trail riding", "Extended adventures", "Support others"] },
+	{ activity: "Fishing", steps: ["Learn techniques", "Guided trips", "Advanced adventures", "Mentor"] },
+	{ activity: "Hiking and expeditions", steps: ["Local hikes", "Weekend adventures", "Major expeditions", "Encourage others"] },
+];
+
+const impact = [
+	"Veterans developing new skills and confidence",
+	"Participants returning for future experiences",
+	"Lasting friendships formed between participants",
+	"Gold Star families building meaningful connections",
+	"Veterans discovering new ways to connect, heal, grow, and thrive",
+	"Participants choosing to volunteer, mentor, and support others",
+];
+
 export const metadata = pageMetadata({
 	title: "About Veteran's Outdoor Therapy",
-	description: "Meet the 501(c)(3) nonprofit founded by Purple Heart recipient Crystal Masek, creating outdoor experiences where Veterans and Gold Star families connect, grow, heal, and thrive.",
+	description: "Meet the 501(c)(3) nonprofit creating outdoor experiences where Veterans and Gold Star families connect, grow, heal, and thrive.",
 	path: "/about",
 });
 export default function AboutPage() {
@@ -50,8 +75,14 @@ export default function AboutPage() {
 				<div className="container story-grid">
 					<div>
 						<p className="eyebrow">Our mission</p>
-						<h2 className="display section-title">Honor in motion.</h2>
-						<p className="prose">{missionLong}</p>
+						<h2 className="display section-title">Connect, heal, grow, and thrive.</h2>
+						<p className="about-lead">
+							{SITE_NAME} provides opportunities for Veterans and Gold Star families to redefine purpose and discover new
+							ways to connect, heal, grow, and thrive.
+						</p>
+						{missionLong.split("\n\n").map((paragraph) => (
+							<p className="prose" key={paragraph.slice(0, 24)}>{paragraph}</p>
+						))}
 						<div className="hero-actions">
 							<Link className="button orange" href="/application">
 								Take the next step
@@ -62,44 +93,36 @@ export default function AboutPage() {
 					<div className="story-image">
 						<Image
 							src="/wp-content/uploads/2026/09/snagging/campfire-01.jpg"
-							alt="Veterans gathering outdoors"
+							alt="Images from the 2026 Paddlefish Snagging Trip"
 							fill
 							sizes="(max-width: 800px) 100vw, 50vw"
 						/>
 					</div>
 				</div>
 			</section>
-			<section className="section founder-section" aria-labelledby="founder-title">
+			<section className="section about-impact" aria-labelledby="impact-title">
 				<div className="container story-grid">
 					<div className="story-image">
 						<Image
-							src="/wp-content/uploads/2025/09/photo-100.jpg"
-							alt="Images from the 2025 Antelope Hunt"
+							src="/wp-content/uploads/2025/09/photo-053.jpg"
+							alt="Images from the 2025 Gold Star Peak Hike"
 							fill
 							sizes="(max-width: 800px) 100vw, 50vw"
 						/>
 					</div>
-					<div className="prose founder-story">
-						<p className="eyebrow">Why Veteran&apos;s Outdoor Therapy exists</p>
-						<h2 className="display section-title" id="founder-title">A founder&apos;s story.</h2>
-						<p>
-							As a Purple Heart recipient injured during the Iraq War, I returned home carrying experiences I struggled
-							to talk about for many years. Eventually, another Veteran invited me on an antelope hunt. That experience
-							changed my life.
-						</p>
-						<p>
-							What I discovered was more than a new hobby. I found peace. Time spent outdoors became a form of therapy
-							that helped me reconnect with myself and continue moving forward.
-						</p>
-						<p>
-							Years later, I attended an all-female Veteran event where I met a Gold Star mother who had lost her son in
-							Afghanistan at just nineteen years old. We became immediate friends. Today, we still check on one another
-							during difficult holidays, anniversaries, and the moments when support matters most.
-						</p>
-						<p>That friendship is one of the greatest examples of why Veteran&apos;s Outdoor Therapy exists.</p>
-						<p className="founder-byline">
-							<strong>Crystal Masek</strong>
-							<span>Purple Heart Recipient · Founder</span>
+					<div>
+						<p className="eyebrow">Impact and outcomes</p>
+						<h2 className="display section-title" id="impact-title">What impact looks like.</h2>
+						<ul className="impact-list">
+							{impact.map((point) => (
+								<li key={point}>{point}</li>
+							))}
+						</ul>
+						<h3 className="about-subhead">How we measure success</h3>
+						<p className="prose">
+							We measure success not only by the number of participants we serve, but by the confidence, connection,
+							community, growth, and purpose they discover. Some become volunteers and leaders. Others simply find a
+							healthy outlet that helps them thrive. Both outcomes are successes.
 						</p>
 					</div>
 				</div>
@@ -111,8 +134,11 @@ export default function AboutPage() {
 					<p className="eyebrow">The power of connection</p>
 					<p className="compass-lede">
 						The fishing trip, horseback ride, hike, archery event, or hunting experience may be what initially brings
-						people together, but the true impact often happens afterward. Individuals discover they are not alone, and
-						people gain trusted friends who continue walking beside them long after the event has ended.
+						people together, but the true impact often happens afterward.
+					</p>
+					<p className="compass-lede">
+						Individuals discover they are not alone, and people gain trusted friends who continue walking beside them
+						long after the event has ended.
 					</p>
 					<ul>
 						{connection.map((point) => (
@@ -127,8 +153,9 @@ export default function AboutPage() {
 					<p className="eyebrow">Crawl · Walk · Run · Lead</p>
 					<h2 className="display section-title" id="pathway-title">A pathway to connection, growth, and purpose.</h2>
 					<p className="prose">
-						Not every journey looks the same. Our role is to provide pathways for Veterans and Gold Star families to
-						connect, grow, heal, and discover purpose through outdoor experiences and community.
+						Not every journey looks the same. Some participants find peace through horses, archery, fishing, hiking,
+						meaningful relationships, or simply time spent outdoors. We focus on creating pathways that help people
+						continue moving forward.
 					</p>
 					<div className="value-grid pathway-grid">
 						{pathway.map(({ stage, word, points, note }) => (
@@ -144,10 +171,36 @@ export default function AboutPage() {
 							</div>
 						))}
 					</div>
-					<p className="prose pathway-programs">
-						One mission, with pathways through archery and the outdoors, horseback riding, fishing, hiking and
-						expeditions, and mentorship and service.
-					</p>
+					<div className="pathway-activities">
+						<p className="eyebrow">One mission, many ways in</p>
+						<ul>
+							{activities.map((activity) => (
+								<li key={activity}>{activity}</li>
+							))}
+						</ul>
+						<p className="prose">The activity is not the destination; growth, connection, and purpose are the goal.</p>
+					</div>
+					<table className="pathway-table">
+						<caption>What a pathway can look like</caption>
+						<thead>
+							<tr>
+								<th scope="col">Activity</th>
+								{pathway.map(({ stage }) => (
+									<th scope="col" key={stage}>{stage}</th>
+								))}
+							</tr>
+						</thead>
+						<tbody>
+							{examples.map(({ activity, steps }) => (
+								<tr key={activity}>
+									<th scope="row">{activity}</th>
+									{steps.map((step, index) => (
+										<td data-stage={pathway[index].stage} key={step}>{step}</td>
+									))}
+								</tr>
+							))}
+						</tbody>
+					</table>
 				</div>
 			</section>
 			<section className="section mission-film">
@@ -171,6 +224,20 @@ export default function AboutPage() {
 							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
 							allowFullScreen
 						/>
+					</div>
+				</div>
+			</section>
+			<section className="giving-band close-band has-edge">
+				<SectionEdge color="#e4e6df" variant="a" flip />
+				<div className="container">
+					<h2 className="display">One mission. Multiple opportunities for growth and connection.</h2>
+					<div className="hero-actions">
+						<Link className="button orange" href="/application">
+							Find your adventure
+						</Link>
+						<Link className="button hero-secondary" href="/sponsorships">
+							Sponsor a trip
+						</Link>
 					</div>
 				</div>
 			</section>

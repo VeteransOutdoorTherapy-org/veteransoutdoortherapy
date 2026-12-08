@@ -1370,22 +1370,6 @@ img {
 	color: rgba(255, 255, 255, 0.86);
 	font-size: 1.08rem;
 }
-.founder-section {
-	background: var(--white);
-}
-.founder-story p {
-	margin: 0 0 1em;
-}
-.founder-byline {
-	display: grid;
-	gap: 2px;
-	border-left: 3px solid var(--orange);
-	padding-left: 14px;
-}
-.founder-byline span {
-	color: #46503f;
-	font-size: 0.95rem;
-}
 .pathway-grid {
 	grid-template-columns: repeat(4, 1fr);
 }
@@ -1405,8 +1389,200 @@ img {
 	font-size: 0.92rem;
 	font-style: italic;
 }
-.pathway-programs {
-	margin-top: 28px;
+.pathway-grid li {
+	position: relative;
+	list-style: none;
+}
+.pathway-grid li::before,
+.impact-list li::before {
+	content: "";
+	position: absolute;
+	top: 0.62em;
+	left: -16px;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: var(--orange);
+}
+.about-lead {
+	max-width: 760px;
+	margin: 0 0 1.1em;
+	font-size: clamp(1.15rem, 2vw, 1.34rem);
+	font-weight: 600;
+	line-height: 1.5;
+}
+.story-grid .prose {
+	margin: 0 0 1em;
+}
+.about-impact {
+	background: var(--white);
+}
+.impact-list {
+	display: grid;
+	gap: 12px;
+	margin: 0 0 34px;
+	padding: 0 0 0 16px;
+	list-style: none;
+	font-size: 1.08rem;
+}
+.impact-list li {
+	position: relative;
+}
+.about-subhead {
+	margin: 0 0 10px;
+	border-top: 1px solid var(--line);
+	padding-top: 26px;
+	font: 700 0.9rem var(--font-accent);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.compass-ribbon .eyebrow {
+	color: #f7a77a;
+}
+.compass-lede + .compass-lede {
+	margin-top: -12px;
+}
+.pathway-activities {
+	margin-top: 44px;
+}
+.pathway-activities ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 12px 0 16px;
+	padding: 0;
+	list-style: none;
+}
+.pathway-activities li {
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: var(--white);
+	padding: 8px 16px;
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+.pathway-activities .prose {
+	margin: 0;
+}
+.pathway-table {
+	width: 100%;
+	margin-top: 30px;
+	border-collapse: separate;
+	border-spacing: 0;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: var(--white);
+	text-align: left;
+}
+.pathway-table thead th:first-child {
+	border-top-left-radius: 13px;
+}
+.pathway-table thead th:last-child {
+	border-top-right-radius: 13px;
+}
+.pathway-table tbody tr:last-child > :first-child {
+	border-bottom-left-radius: 13px;
+}
+.pathway-table tbody tr:last-child > :last-child {
+	border-bottom-right-radius: 13px;
+}
+.pathway-table caption {
+	padding: 0 0 10px;
+	text-align: left;
+	font: 700 0.9rem var(--font-accent);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+.pathway-table th,
+.pathway-table td {
+	border-top: 1px solid var(--line);
+	padding: 14px 18px;
+	vertical-align: top;
+}
+.pathway-table thead th {
+	border-top: 0;
+	background: var(--forest);
+	color: #fff;
+	font: 700 0.85rem var(--font-accent);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.pathway-table tbody th {
+	font-weight: 700;
+}
+.pathway-table td {
+	color: #46503f;
+}
+.close-band {
+	padding: 100px 0 76px;
+}
+.close-band > .container {
+	grid-template-columns: 1fr auto;
+}
+.close-band .hero-actions {
+	margin: 0;
+}
+.story-grid .hero-actions .text-link {
+	min-height: 44px;
+}
+@media (max-width: 850px) {
+	.about-impact .story-image {
+		order: 2;
+		min-height: 280px;
+	}
+	.close-band > .container {
+		grid-template-columns: 1fr;
+	}
+}
+@media (max-width: 760px) {
+	.pathway-table,
+	.pathway-table caption,
+	.pathway-table tbody,
+	.pathway-table tr,
+	.pathway-table th,
+	.pathway-table td {
+		display: block;
+	}
+	.pathway-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.pathway-table {
+		border: 0;
+		background: transparent;
+	}
+	.pathway-table tr {
+		margin-bottom: 14px;
+		border: 1px solid var(--line);
+		border-radius: 14px;
+		background: var(--white);
+		overflow: hidden;
+	}
+	.pathway-table tbody th {
+		border-top: 0;
+		background: var(--forest);
+		color: #fff;
+	}
+	.pathway-table tbody tr:last-child > :first-child,
+	.pathway-table tbody tr:last-child > :last-child {
+		border-radius: 0;
+	}
+	.pathway-table td {
+		display: flex;
+		gap: 14px;
+		padding: 10px 18px;
+	}
+	.pathway-table td::before {
+		content: attr(data-stage);
+		flex: 0 0 64px;
+		color: var(--orange);
+		font: 700 0.8rem var(--font-accent);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
 }
 @media (max-width: 1000px) {
 	.pathway-grid {
