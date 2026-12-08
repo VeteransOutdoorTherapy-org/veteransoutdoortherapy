@@ -60,6 +60,15 @@ export default async function Home() {
 				</div>
 				<SectionEdge color="#efece1" />
 			</section>
+			<section className="mission-band">
+				<div className="container mission-grid">
+					<div className="mission-heading">
+						<p className="eyebrow">Our mission</p>
+						<h2 className="display">Service deserves more than thanks.</h2>
+					</div>
+					<p className="mission-copy">{mission}</p>
+				</div>
+			</section>
 			{season2027.length > 0 && (
 				<section className="season-band" id="season-2027" aria-labelledby="season-2027-title">
 					<div className="container">
@@ -97,15 +106,6 @@ export default async function Home() {
 					</div>
 				</section>
 			)}
-			<section className="mission-band">
-				<div className="container mission-grid">
-					<div className="mission-heading">
-						<p className="eyebrow">Our mission</p>
-						<h2 className="display">Service deserves more than thanks.</h2>
-					</div>
-					<p className="mission-copy">{mission}</p>
-				</div>
-			</section>
 			<MissionFilm />
 			<section className="section">
 				<div className="container">

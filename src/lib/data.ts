@@ -563,7 +563,7 @@ export const events: Event[] = [
 		date: "2027 (dates TBA)",
 		startDate: "2027-11-01",
 		endDate: "2027-11-30",
-		image: `${uploads}/2026/01/photo-138.jpeg`,
+		image: `${uploads}/2026/09/mo-turkey/recap-05.jpg`,
 		type: "Hunt",
 		location: "Missouri",
 		summary: "A new deer hunt in Missouri for 2027. Exact dates will be announced soon.",

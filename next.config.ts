@@ -18,12 +18,13 @@ const nextConfig: NextConfig = {
 		// never through Vercel's per-transformation image optimizer.
 		loader: "custom",
 		loaderFile: "./src/lib/image-loader.ts",
-		// No remotePatterns: the loader hands remote images to the browser as they are,
-		// so the only thing an allowed host did was let /_next/image fetch and
-		// transform it for anyone who asked. Requests for /_next/image itself, from old
-		// links and scrapers, are redirected to the WebP copies in vercel.json: Next
-		// keeps its own redirects off /_next paths, and Vercel answers the optimizer
-		// before src/proxy.ts runs.
+		// The pages never call /_next/image, but Vercel still answers it, ahead of the
+		// proxy and of every redirect, and old links and scrapers kept it billing a
+		// transformation and a cache write per request. The only lever is what the
+		// optimizer will accept: no remote hosts (the loader hands remote images to
+		// the browser as they are), and no local path, since nothing lives under the
+		// one pattern below. Every request it gets is refused with a 400.
+		localPatterns: [{ pathname: "/_optimizer-retired/**", search: "" }],
 	},
 	// Photos never change at the same path, so browsers can keep them for 30 days
 	// instead of rechecking with Vercel on every page view.
