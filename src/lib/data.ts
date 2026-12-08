@@ -1389,7 +1389,7 @@ export const fieldStories: FieldStory[] = [
 		location: "Missouri River, Missouri",
 		summary:
 			"The 2026 Missouri snagging season wrapped with Veterans pulling paddlefish from the river, campfire evenings, and a season made possible by dedicated volunteers.",
-		image: `${uploads}/2026/09/snagging/catch-01.jpg`,
+		image: `${uploads}/2026/09/snagging/campfire-01.jpg`,
 		imageAlt: "Images from the 2026 Missouri Paddlefish Snagging Trip",
 		body: [
 			"Well, our 2026 Missouri snagging season is in the books! Veterans spent their days out on the river snagging paddlefish, and their evenings back at camp around the fire.",

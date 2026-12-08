@@ -455,6 +455,12 @@ const dischargeMigration =
 			updated_at = now()
 		WHERE slug = 'second-annual-poker-run-2026'`;
 	}
+	// The snagging field note leads with the campfire photo. Only a hero still on the
+	// original catch photo changes, so a later pick in the admin stays.
+	const snaggingCampfireHeroMigration =
+		await db`INSERT INTO migrations (id) VALUES ('snagging-story-campfire-hero-2026') ON CONFLICT (id) DO NOTHING RETURNING id`;
+	if (snaggingCampfireHeroMigration.length)
+		await db`UPDATE field_stories SET image = '/wp-content/uploads/2026/09/snagging/campfire-01.jpg', updated_at = now() WHERE slug = 'missouri-paddlefish-snagging-2026' AND image = '/wp-content/uploads/2026/09/snagging/catch-01.jpg'`;
 	async function seedMissingStory(db: NonNullable<ReturnType<typeof sql>>, migrationId: string, slug: string) {
 		const migration =
 			await db`INSERT INTO migrations (id) VALUES (${migrationId}) ON CONFLICT (id) DO NOTHING RETURNING id`;
