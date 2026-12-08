@@ -261,6 +261,14 @@ async function setupEvents() {
 		for (const [slug, column, from, to] of changes)
 			await db`UPDATE events SET ${db(column)} = ${to}, updated_at = now() WHERE slug = ${slug} AND ${db(column)} = ${from}`;
 	}
+	// Two 2027 fields edited in the admin still named hosts. The match is on that exact
+	// text, so any later rewrite stays.
+	const unnamedAdmin2027Migration =
+		await db`INSERT INTO migrations (id) VALUES ('events-2027-no-names-admin-text') ON CONFLICT (id) DO NOTHING RETURNING id`;
+	if (unnamedAdmin2027Migration.length) {
+		await db`UPDATE events SET summary = ${"The Flint Hills turkey hunt returns for 2027. Exact dates will be announced soon."}, updated_at = now() WHERE slug = 'flint-hills-kansas-turkey-hunt-2027' AND summary = ${"A fully funded turkey hunt in the Flint Hills returns for 2027, hosted again by Forest, Jardine, and Dru. Exact dates will be announced soon."}`;
+		await db`UPDATE events SET details = ${"Days in the saddle at Coulter Lake Guest Ranch in Colorado."}, updated_at = now() WHERE slug = 'coulter-lake-guest-ranch-2027' AND details = ${"Kelly and Forest Keith, Dina, and Maru return to host the group again in 2027. Apply now to be considered once dates are confirmed."}`;
+	}
 	// Trip windows follow the state's published 2027 season, where there is one.
 	const stateSeasonsMigration =
 		await db`INSERT INTO migrations (id) VALUES ('events-2027-state-seasons') ON CONFLICT (id) DO NOTHING RETURNING id`;
