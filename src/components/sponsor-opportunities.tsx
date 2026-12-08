@@ -10,7 +10,8 @@ const uploads = "/wp-content/uploads";
 type Opportunity = {
 	title: string;
 	/** What the partnership costs, from the 2027 sponsor flyer. */
-	price: string;
+	/** Shown on program partnerships only; a signature experience's total cost is not public. */
+	price?: string;
 	/** The month the trip runs, zero-based, where it repeats on a known month. */
 	month?: number;
 	monthLabel?: string;
@@ -24,7 +25,6 @@ type Opportunity = {
 const signatureOpportunities: Opportunity[] = [
 	{
 		title: "Annual Benefit Dinner",
-		price: "$10,000",
 		month: 2,
 		monthLabel: "March",
 		image: `${uploads}/2026/09/wilderness-to-wellness/dinner-03.jpg`,
@@ -34,7 +34,6 @@ const signatureOpportunities: Opportunity[] = [
 	},
 	{
 		title: "Colorado Horseback Adventure",
-		price: "$12,000",
 		month: 6,
 		monthLabel: "July",
 		image: `${uploads}/2026/09/horseback/horseback-01.jpg`,
@@ -44,7 +43,6 @@ const signatureOpportunities: Opportunity[] = [
 	},
 	{
 		title: "South Dakota Archery Antelope Hunt",
-		price: "$12,000",
 		month: 8,
 		monthLabel: "September",
 		image: `${uploads}/2025/09/photo-130.jpg`,
@@ -54,7 +52,6 @@ const signatureOpportunities: Opportunity[] = [
 	},
 	{
 		title: "POW / Gold Star Peak Expedition",
-		price: "$15,000+",
 		image: `${uploads}/2025/09/photo-055.jpg`,
 		copy: "Participant travel, lodging, and meals, safety equipment, and expedition expenses for Veterans and Gold Star families.",
 	},
@@ -163,8 +160,14 @@ export function SponsorOpportunities({ group }: { group: "signature" | "program"
 					<div className="sponsor-event-image">
 						<Image src={opportunity.image} alt={`${opportunity.title} sponsorship opportunity`} fill sizes="(max-width: 800px) 100vw, 33vw" />
 					</div>
-					<span>{opportunity.price}</span>
-					{opportunity.month !== undefined && <small>{nextCycle(opportunity.month, opportunity.monthLabel, currentDate)}</small>}
+					{/* With no price, the cycle takes the price's place as the eyebrow. */}
+					{opportunity.price && <span>{opportunity.price}</span>}
+					{opportunity.month !== undefined &&
+						(opportunity.price ? (
+							<small>{nextCycle(opportunity.month, opportunity.monthLabel, currentDate)}</small>
+						) : (
+							<span>{nextCycle(opportunity.month, opportunity.monthLabel, currentDate)}</span>
+						))}
 					<h3 className="display">{opportunity.title}</h3>
 					<p>{opportunity.copy}</p>
 					<div className="card-actions">
