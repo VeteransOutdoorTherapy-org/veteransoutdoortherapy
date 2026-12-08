@@ -23,9 +23,9 @@ const programs = [
 	},
 	{
 		icon: Binoculars,
-		title: "Veteran hunting",
+		title: "Hunting",
 		copy: "Supported turkey, antelope, and other ethical hunting experiences combine skilled hosts, shared purpose, conservation, and time in the field.",
-		href: "/programs/veteran-hunting",
+		href: "/programs/hunting",
 	},
 	{
 		icon: Horse,

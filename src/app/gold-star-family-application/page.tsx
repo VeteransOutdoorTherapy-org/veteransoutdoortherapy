@@ -9,7 +9,7 @@ export const metadata = pageMetadata({
 });
 export default function GoldStarApplicationPage() {
 	return (
-		<><JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Gold Star family members", path: "/gold-star-families" }, { name: "Application", path: "/gold-star-family-application" }])} /><ApplicationFormPage
+		<><JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Applications", path: "/application" }, { name: "Gold Star family member application", path: "/gold-star-family-application" }])} /><ApplicationFormPage
 			eyebrow="For Gold Star family members"
 			title="Connection, remembrance, and open air."
 			copy="Tell us about your service member and how time outdoors could support you."

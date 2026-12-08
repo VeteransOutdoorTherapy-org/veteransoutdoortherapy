@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Compass, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Check, Compass, Users } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -21,17 +21,17 @@ import { imageFocusStyle } from "@/lib/data";
 export const revalidate = 3600;
 
 export const metadata = pageMetadata({
-	title: "Veteran Hunting Trips and Outdoor Adventures",
+	title: "Hunting Experiences for Veterans and Gold Star Family Members",
 	description:
-		"Learn how previously deployed Veterans can apply for turkey, antelope, and other ethical hunting experiences with Veteran's Outdoor Therapy, hosted on private land across the country.",
-	path: "/programs/veteran-hunting",
+		"Learn how previously deployed Veterans and Gold Star family members can apply for turkey, antelope, and other hunting experiences with Veteran's Outdoor Therapy, hosted on private land across the country.",
+	path: "/programs/hunting",
 });
 
 const faqs = [
 	{
-		question: "Who can apply for a Veteran hunting trip?",
+		question: "Who can apply?",
 		answer:
-			"Previously deployed Veterans may submit the Veteran application. Each hunt has its own capacity, location, dates, licensing needs, and physical considerations, so selection is made for the specific experience.",
+			"Previously deployed Veterans apply through the Veteran application. A Gold Star family member, meaning the spouse, parent, child, or sibling of a service member who died, applies through the Gold Star application, as an individual rather than on behalf of a household. Each hunt has its own capacity, location, dates, licensing needs, and physical considerations, so the team looks for where each person fits.",
 	},
 	{
 		question: "What does a hunt include?",
@@ -41,12 +41,12 @@ const faqs = [
 	{
 		question: "Do I need hunting experience or my own equipment?",
 		answer:
-			"Requirements differ by hunt. Use the application to share your experience, equipment access, licensing status, and support needs. The team and host can then explain preparation and whether the event is a good fit.",
+			"Requirements differ by hunt. Use the application to share your experience, equipment access, licensing status, and support needs. The team and host can then explain preparation, local rules, and field safety, and whether the event is a good fit.",
 	},
 	{
-		question: "How do hosts support ethical hunting and conservation?",
+		question: "Can I ask questions before applying?",
 		answer:
-			"Outfitters, guides, landowners, and volunteers help participants understand local rules, licensing, field safety, ethical harvest practices, and respect for the land and wildlife.",
+			"Yes. Contact Veteran's Outdoor Therapy before you submit anything, to talk through participation, accessibility needs, and how your information is handled.",
 	},
 ];
 
@@ -68,7 +68,7 @@ async function outdoorExperiences() {
 	return [...hunts, ...rest].filter((event) => !seen.has(event.title) && seen.add(event.title)).slice(0, 3);
 }
 
-export default async function VeteranHuntingPage() {
+export default async function HuntingPage() {
 	const [experiences, testimonials, events] = await Promise.all([outdoorExperiences(), getPublishedTestimonials(), getEvents()]);
 	// Short quotes only: these sit three across, so a long one would tower over its neighbors.
 	const short = testimonials.filter((testimonial) => testimonial.quote.length <= 320);
@@ -82,19 +82,19 @@ export default async function VeteranHuntingPage() {
 				breadcrumbSchema([
 					{ name: "Home", path: "/" },
 					{ name: "Programs", path: "/programs" },
-					{ name: "Veteran hunting", path: "/programs/veteran-hunting" },
+					{ name: "Hunting", path: "/programs/hunting" },
 				]),
 				faqSchema(faqs),
 			]} />
 			<section className="page-hero">
 				<HeroCollage seed={6} />
 				<div className="container">
-					<Breadcrumbs light items={[{ label: "Home", href: "/" }, { label: "Programs", href: "/programs" }, { label: "Veteran hunting" }]} />
+					<Breadcrumbs light items={[{ label: "Home", href: "/" }, { label: "Programs", href: "/programs" }, { label: "Hunting" }]} />
 					<p className="eyebrow">Purpose, preparation, and open country</p>
-					<h1 className="display">Hunting experiences for Veterans, built around camaraderie.</h1>
+					<h1 className="display">Hunting experiences for Veterans and Gold Star family members.</h1>
 					<p>
-						Supported hunts bring previously deployed Veterans together with experienced hosts for ethical field
-						experiences grounded in connection, conservation, and shared effort.
+						Supported hunts bring previously deployed Veterans and Gold Star family members together with experienced
+						hosts for ethical field experiences grounded in connection, conservation, and shared effort.
 					</p>
 				</div>
 				<SectionEdge color="var(--paper)" variant="a" />
@@ -102,7 +102,7 @@ export default async function VeteranHuntingPage() {
 			<section className="section has-edge">
 				<div className="container value-grid">
 					<div><Compass size={30} /><h2>A reason to work together</h2><p>Scouting, preparation, long days in the field, and meals at the end of them give a group something to do side by side.</p></div>
-					<div><ShieldCheck size={30} /><h2>Ethics in the field</h2><p>Hosts set clear expectations on regulations, safety, equipment, and respect for the animal and the ground it lives on.</p></div>
+					<div><Users size={30} /><h2>Hosted around you</h2><p>The team talks through the experience, what you need in order to take part, and how to prepare, with you and with the host.</p></div>
 					<div><Check size={30} /><h2>Settled before you travel</h2><p>Field access, licensing, lodging, and shared equipment are organized with the host and confirmed with you first.</p></div>
 				</div>
 				{voices.length > 0 && <SectionEdge color="#efece1" variant="b" />}
@@ -111,7 +111,7 @@ export default async function VeteranHuntingPage() {
 				<section className="voices-band has-edge">
 					<div className="container">
 						<div className="voices-head">
-							<p className="eyebrow">Veterans who have hunted</p>
+							<p className="eyebrow">In their words</p>
 							<h2 className="display section-title">What they took from the field.</h2>
 						</div>
 						<TestimonialGrid>
@@ -129,7 +129,7 @@ export default async function VeteranHuntingPage() {
 			)}
 			<section className="section faq-section">
 				<div className="container">
-					<p className="eyebrow">Veteran hunting questions</p>
+					<p className="eyebrow">Hunting questions</p>
 					<h2 className="display section-title">Prepare for the right experience.</h2>
 					<div className="faq-grid">
 						{faqs.map((faq, index) => (
@@ -142,7 +142,9 @@ export default async function VeteranHuntingPage() {
 					</div>
 					<div className="hero-actions">
 						<Link className="button orange" href="/veteran-application">Apply as a Veteran</Link>
+						<Link className="button" href="/gold-star-family-application">Apply as a Gold Star family member</Link>
 						<Link className="text-link" href="/events">View upcoming hunts</Link>
+						<Link className="text-link" href="/contact">Contact the team</Link>
 						<Link className="text-link" href="/fundraising-application">Offer land or expertise</Link>
 						<Link className="text-link" href="/field-stories">Read recent hunt recaps</Link>
 					</div>
@@ -153,7 +155,7 @@ export default async function VeteranHuntingPage() {
 					<SectionEdge color="var(--paper)" variant="b" above />
 					<div className="container">
 						<p className="eyebrow">What these trips look like</p>
-						<h2 className="display section-title">Apply for a place on an outdoor adventure.</h2>
+						<h2 className="display section-title">A few of our experiences.</h2>
 						<div className="past-events-grid">
 							{experiences.map((event) => (
 								<article key={event.slug}>
