@@ -9,6 +9,8 @@ export const SITE_DESCRIPTION =
 export const OG_IMAGE = "/og-image.png";
 export const FACEBOOK_URL = "https://www.facebook.com/p/Veterans-Outdoor-Therapy-61573994307519/";
 export const CONTACT_EMAIL = "contact@veteransoutdoortherapy.org";
+/** The IRS employer identification number, which donors use to confirm the 501(c)(3). */
+export const EIN = "33-2801909";
 
 export function absoluteUrl(path = "/") {
 	return new URL(path, SITE_URL).toString();

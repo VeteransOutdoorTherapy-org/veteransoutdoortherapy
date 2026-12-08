@@ -1,6 +1,6 @@
 import { ArrowDown, ForkKnife, GasPump, Tent } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
-import { breadcrumbSchema, pageMetadata } from "@/lib/site";
+import { breadcrumbSchema, EIN, pageMetadata, SITE_NAME } from "@/lib/site";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { HeroCollage } from "@/components/hero-collage";
@@ -70,6 +70,9 @@ export default function DonatePage() {
 						<p className="prose">
 							Choose an amount and complete your donation securely through Zeffy. Every contribution goes directly
 							into the experiences we put together for Veterans and Gold Star families.
+						</p>
+						<p className="prose">
+							{SITE_NAME} is a 501(c)(3) nonprofit, EIN {EIN}.
 						</p>
 					</div>
 					<div className="zeffy-shell">

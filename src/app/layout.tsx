@@ -6,7 +6,7 @@ import { CartProvider } from "@/components/cart-provider";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { JsonLd } from "@/components/json-ld";
-import { absoluteUrl, CONTACT_EMAIL, FACEBOOK_URL, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
+import { absoluteUrl, CONTACT_EMAIL, EIN, FACEBOOK_URL, OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Google Tag Manager container; Google Analytics is configured inside it.
@@ -66,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
 		description: SITE_DESCRIPTION,
 		email: CONTACT_EMAIL,
 		nonprofitStatus: "Nonprofit501c3",
+		taxID: EIN,
 		sameAs: [FACEBOOK_URL, "https://www.instagram.com/veteransoutdoortherapy"],
 		contactPoint: { "@type": "ContactPoint", contactType: "general inquiries", email: CONTACT_EMAIL },
 	};
