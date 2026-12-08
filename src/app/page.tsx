@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, Handshake, Mountains, Quotes, UsersThree } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Compass, Handshake, HandHeart, Mountains, Quotes, TrendUp, UsersThree } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { MissionFilm } from "@/components/mission-film";
@@ -183,6 +183,26 @@ export default async function Home() {
 							<p>
 								Participants discovered new opportunities to reconnect with interests, relationships, outdoor
 								recreation, volunteerism, and personal growth.
+							</p>
+						</div>
+						<div>
+							<TrendUp size={30} />
+							<h3>Momentum beyond the event</h3>
+							<p>
+								The impact of VOT is not measured solely by attendance. Several participants have continued their
+								involvement by volunteering, mentoring, supporting events, connecting participants to new resources,
+								and helping expand the mission. Others found value through the friendships, confidence, and outdoor
+								activities they continued pursuing after returning home. Both outcomes represent success.
+							</p>
+						</div>
+						<div>
+							<HandHeart size={30} />
+							<h3>Growing support</h3>
+							<p>
+								The relationships built through VOT have led to expanded partnerships and community recognition,
+								including support from veteran service organizations, community partners, volunteers, and outdoor
+								recreation advocates who believe in the mission of helping Veterans and Gold Star families reconnect
+								with purpose and community.
 							</p>
 						</div>
 					</div>
