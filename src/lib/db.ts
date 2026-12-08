@@ -455,14 +455,14 @@ const dischargeMigration =
 			updated_at = now()
 		WHERE slug = 'second-annual-poker-run-2026'`;
 	}
-	// Veterans and Gold Star family members share one hunting page, so the field notes
-	// that pointed at the Veteran hunting page point at it. Each column changes only
-	// where it still holds the original text.
-	const huntingPageMigration =
-		await db`INSERT INTO migrations (id) VALUES ('field-story-hunting-page-merged') ON CONFLICT (id) DO NOTHING RETURNING id`;
-	if (huntingPageMigration.length) {
-		await db`UPDATE field_stories SET program_href = '/programs/hunting', updated_at = now() WHERE program_href = '/programs/veteran-hunting'`;
-		await db`UPDATE field_stories SET program_label = 'Explore hunting experiences', updated_at = now() WHERE program_label = 'Explore veteran hunting'`;
+	// Veterans and Gold Star family members share one outdoor experiences page, so the
+	// field notes that pointed at the Veteran hunting page point at it. Each column
+	// changes only where it still holds an original value.
+	const outdoorExperiencesPageMigration =
+		await db`INSERT INTO migrations (id) VALUES ('field-story-outdoor-experiences-page') ON CONFLICT (id) DO NOTHING RETURNING id`;
+	if (outdoorExperiencesPageMigration.length) {
+		await db`UPDATE field_stories SET program_href = '/programs/outdoor-experiences', updated_at = now() WHERE program_href IN ('/programs/veteran-hunting', '/programs/hunting')`;
+		await db`UPDATE field_stories SET program_label = 'Explore outdoor experiences', updated_at = now() WHERE program_label IN ('Explore veteran hunting', 'Explore hunting experiences')`;
 	}
 	// The snagging field note leads with the campfire photo. Only a hero still on the
 	// original catch photo changes, so a later pick in the admin stays.

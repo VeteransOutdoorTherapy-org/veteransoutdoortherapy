@@ -22,7 +22,7 @@ export function Footer() {
 					<h3>Explore</h3>
 					<Link href="/about">Our Mission</Link>
 					<Link href="/programs">Programs</Link>
-					<Link href="/programs/hunting">Hunting</Link>
+					<Link href="/programs/outdoor-experiences">Outdoor Experiences</Link>
 					<Link href="/field-stories">Field Notes</Link>
 				</div>
 				<div>

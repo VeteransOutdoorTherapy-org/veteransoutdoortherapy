@@ -25,7 +25,7 @@ const programs = [
 		icon: Binoculars,
 		title: "Hunting",
 		copy: "Supported turkey, antelope, and other ethical hunting experiences combine skilled hosts, shared purpose, conservation, and time in the field.",
-		href: "/programs/hunting",
+		href: "/field-stories/missouri-turkey-hunt-2026",
 	},
 	{
 		icon: Horse,

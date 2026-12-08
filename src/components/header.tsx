@@ -15,7 +15,7 @@ const groups: NavGroup[] = [
 		label: "Programs",
 		links: [
 			["All Programs", "/programs"],
-			["Hunting", "/programs/hunting"],
+			["Outdoor Experiences", "/programs/outdoor-experiences"],
 		],
 	},
 	{

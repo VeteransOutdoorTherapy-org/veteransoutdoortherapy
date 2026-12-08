@@ -1330,8 +1330,8 @@ export const fieldStories: FieldStory[] = [
 				],
 			},
 		],
-		programHref: "/programs/hunting",
-		programLabel: "Explore hunting experiences",
+		programHref: "/programs/outdoor-experiences",
+		programLabel: "Explore outdoor experiences",
 		published: true,
 	},
 	{
@@ -1377,8 +1377,8 @@ export const fieldStories: FieldStory[] = [
 				],
 			},
 		],
-		programHref: "/programs/hunting",
-		programLabel: "Explore hunting experiences",
+		programHref: "/programs/outdoor-experiences",
+		programLabel: "Explore outdoor experiences",
 		published: true,
 	},
 	{

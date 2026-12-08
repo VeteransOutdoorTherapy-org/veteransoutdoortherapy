@@ -87,11 +87,13 @@ The framework carries grant and program-management language: safety first, quali
 - Do not write ethics or conduct disclaimers as selling points (fair chase, regulations, what a participant is responsible for).
 - Say true things plainly. Aphorisms that reach for a phrase ("The fire is the meeting") were cut; state what the field notes actually record.
 - A Veteran applies, and the team finds where they fit. Never imply someone applies to one named trip.
+- Veterans and Gold Star family members take part in the same experiences. Do not split a page, menu link, or program by audience, and do not label the shared program by one activity (not "Hunting"); it is one page, Outdoor Experiences (`/programs/outdoor-experiences`), with an application for each.
 
 ## Money
 
 - Never tell a participant the organization covers their personal costs. No "no trip fee", "we pay your gas", "we'll get you gear", "selected applicants pay nothing", and no "fully funded" anywhere an applicant reads it.
 - Do not overcorrect with statements of what the applicant owes. In applicant copy, say nothing about money and talk about the experience.
+- A signature experience's total cost is not public: its sponsorship card names what it covers and when it runs, never the dollar total. The partner levels' prices are public.
 - Donor and sponsor copy may say what a gift pays for: tags, licenses, lodging, meals, guides, gear that stays with the program, fuel for the trucks and boats. Describe what the gift makes possible ("holds a place in the field for a Veteran"), not what the participant avoids paying. Never name the cancellation cost publicly.
 
 ## No filler

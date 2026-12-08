@@ -40,9 +40,10 @@ const nextConfig: NextConfig = {
 			{ source: "/events/benefit-banquet-dinner-2027", destination: "/events/wilderness-to-wellness-benefit-dinner-2027", permanent: true },
 			{ source: "/category/uncategorized", destination: "/events", permanent: true },
 			{ source: "/adventures", destination: "/events", permanent: true },
-			// Veterans and Gold Star family members share one hunting page.
-			{ source: "/programs/veteran-hunting", destination: "/programs/hunting", permanent: true },
-			{ source: "/gold-star-families", destination: "/programs/hunting", permanent: true },
+			// Veterans and Gold Star family members share one outdoor experiences page.
+			{ source: "/programs/veteran-hunting", destination: "/programs/outdoor-experiences", permanent: true },
+			{ source: "/programs/hunting", destination: "/programs/outdoor-experiences", permanent: true },
+			{ source: "/gold-star-families", destination: "/programs/outdoor-experiences", permanent: true },
 			{ source: "/events-2", destination: "/events", permanent: true },
 			{ source: "/events-3", destination: "/events", permanent: true },
 			{ source: "/apply", destination: "/application", permanent: true },
