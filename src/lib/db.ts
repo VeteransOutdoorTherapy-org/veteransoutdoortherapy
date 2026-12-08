@@ -234,6 +234,13 @@ async function setupEvents() {
 	await seedMissingEvent(db, "seed-past-snagging-2026", "missouri-paddlefish-snagging-2026");
 	await seedMissingEvent(db, "seed-past-benefit-dinner-2026", "wilderness-to-wellness-benefit-dinner-2026");
 	await seedMissingEvent(db, "seed-past-white-river-2026", "white-river-fly-fishing-2026");
+	// The 2026 snagging trip's card leads with the campfire photo, like its field note.
+	// Only a card still on the original catch photo changes, so a later pick in the
+	// admin stays.
+	const snaggingEventCampfireMigration =
+		await db`INSERT INTO migrations (id) VALUES ('snagging-event-campfire-image-2026') ON CONFLICT (id) DO NOTHING RETURNING id`;
+	if (snaggingEventCampfireMigration.length)
+		await db`UPDATE events SET image = '/wp-content/uploads/2026/09/snagging/campfire-01.jpg', updated_at = now() WHERE slug = 'missouri-paddlefish-snagging-2026' AND image = '/wp-content/uploads/2026/09/snagging/catch-01.jpg'`;
 	// No 2027 trip has a host, guide, sponsor, or venue committed yet, so none is named,
 	// and the money line comes off what an applicant reads. Each change applies only
 	// where the field still holds the seeded text, so an edit made in the admin stays.

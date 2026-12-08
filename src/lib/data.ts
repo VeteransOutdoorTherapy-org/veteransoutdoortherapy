@@ -566,7 +566,7 @@ export const events: Event[] = [
 		date: "March 20-22, 2026",
 		startDate: "2026-03-20",
 		endDate: "2026-03-22",
-		image: `${uploads}/2026/09/snagging/catch-01.jpg`,
+		image: `${uploads}/2026/09/snagging/campfire-01.jpg`,
 		type: "Snagging trip",
 		location: "Missouri River, Missouri",
 		summary: "Veterans spent the weekend snagging paddlefish on the Missouri River and the evenings around the fire at camp.",
