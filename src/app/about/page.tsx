@@ -120,7 +120,7 @@ export default function AboutPage() {
 						))}
 					</ul>
 				</div>
-				<SectionEdge color="#e4e6df" variant="b" />
+				<SectionEdge color="var(--paper)" variant="b" />
 			</section>
 			<section className="section" aria-labelledby="pathway-title">
 				<div className="container">

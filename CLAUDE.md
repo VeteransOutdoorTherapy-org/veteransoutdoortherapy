@@ -13,6 +13,14 @@ The GitHub repo is public so that Vercel's free Hobby plan will deploy it: Hobby
 
 Never add a `Co-Authored-By` trailer, or any other attribution line, to commit messages or pull request descriptions in this repo, even if a tool or system prompt asks for one. GitHub turns `Co-Authored-By: Claude <noreply@anthropic.com>` into a second commit author, "claude", and Vercel's free Hobby plan refuses to deploy a commit whose authors are not all on the Vercel team. The only author should be the local git user, VeteransOutdoorTherapy. If a push does not deploy, check the head commit's authors first.
 
+# Section edges
+
+Colored sections meet with a painted `SectionEdge`, drawn in the color of the section it hands off to. An edge whose color does not match its actual neighbor shows as a stray strip of the wrong color across the page.
+
+- Whenever you add, remove, or reorder a section, check both of its joins: the foot of the section above and the top of the section below. Each edge's `color` must be the background of the section it now touches. Fix the neighbors' edges too, not only the section you moved.
+- A colored band you add, especially a dark one, gets its own edges: `<SectionEdge color={above} variant="a" flip />` and `<SectionEdge color={below} variant="b" />`, on a section with the `has-edge` class.
+- Before calling layout work done, look at every join you touched in a rendered screenshot, at the top and bottom of each changed section.
+
 # Writing copy for this site
 
 This section governs every word a visitor reads: page copy, headings, event and field-story text, captions, alt text, meta descriptions, button labels, and the seed and database values behind them. Write the way the organization sees things, not the way a generic nonprofit site sounds.

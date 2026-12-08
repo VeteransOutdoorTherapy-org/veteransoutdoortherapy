@@ -70,7 +70,9 @@ export default async function Home() {
 				</div>
 			</section>
 			{season2027.length > 0 && (
-				<section className="season-band" id="season-2027" aria-labelledby="season-2027-title">
+				<section className="season-band has-edge" id="season-2027" aria-labelledby="season-2027-title">
+					<SectionEdge color="#efece1" variant="a" flip />
+					<SectionEdge color="#e4e6df" variant="b" />
 					<div className="container">
 						<div className="season-head">
 							<div>
