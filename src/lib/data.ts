@@ -161,9 +161,11 @@ export const products: Product[] = [
 	},
 	...[
 		["custom-sponsor", "Custom Sponsor", 100],
-		["bronze-sponsor", "Bronze Sponsor", 1000],
-		["silver-sponsor", "Silver Sponsor", 3000],
-		["gold-sponsor", "Gold Sponsor", 5000],
+		// The 2027 sponsor flyer's partner levels. The slugs are the old Bronze, Silver,
+		// and Gold ones, kept so links and past orders still resolve.
+		["bronze-sponsor", "Event & Program Partner", 3000],
+		["silver-sponsor", "Signature Partner", 10000],
+		["gold-sponsor", "Presenting Partner", 15000],
 	].map(([slug, name, price]) => ({
 		slug: String(slug),
 		name: String(name),
@@ -661,7 +663,7 @@ export const events: Event[] = [
 ];
 
 export const contributionCopy =
-	"Not everyone can sponsor at the Gold, Silver, or Bronze level — and that’s okay. Every donation, big or small, helps us give Veterans a chance to heal through the peace of the outdoors. Whether your gift helps provide a warm meal on a hunt, fuel for a fishing trip, or gear for an adventure, you’re directly impacting the lives of those who’ve served our nation. Join us in showing our Veterans that they are never alone on their journey to healing.";
+	"Not everyone can become a sponsoring partner — and that’s okay. Every donation, big or small, helps us give Veterans a chance to heal through the peace of the outdoors. Whether your gift helps provide a warm meal on a hunt, fuel for a fishing trip, or gear for an adventure, you’re directly impacting the lives of those who’ve served our nation. Join us in showing our Veterans that they are never alone on their journey to healing.";
 
 const galleryFiles = `
 2025/09/photo-001.jpg

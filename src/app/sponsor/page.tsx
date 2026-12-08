@@ -15,49 +15,30 @@ export const metadata = pageMetadata({
 	description: "Fund travel, lodging, meals, gear, guides, and field access for Veteran and Gold Star family member outdoor experiences through a nonprofit sponsorship.",
 	path: "/sponsorships",
 });
-const tierDetails: Record<string, { tagline: string; benefits: string[] }> = {
-	"bronze-sponsor": {
-		tagline: "Help Make A Difference",
-		benefits: [
-			"Recognition on our website",
-			"Free sponsor badge",
-			"Newsletter mention",
-			"Social media shoutout",
-			"Event participation",
-		],
-	},
-	"silver-sponsor": {
-		tagline: "Sponsor A Hero",
-		benefits: [
-			"Partial Veteran sponsorship",
-			"Logo on event materials",
-			"Priority event invitations",
-			"Dedicated social media post",
-			"Exclusive networking opportunities",
-			"Annual appreciation dinner invite",
-		],
-	},
-	"gold-sponsor": {
-		tagline: "Sponsor an Event",
-		benefits: [
-			"Fund a full event",
-			"Prominent logo placement",
-			"Priority event invitations",
-			"Dedicated social media post",
-			"Exclusive networking opportunities",
-			"Feature in press releases",
-			"Social media shoutout",
-			"VIP access to events",
-		],
-	},
-};
-const customTier = {
-	tagline: "Build a custom partnership",
-	benefits: [
-		"Direct support for outdoor programs",
-		"Recognition tailored to your partnership",
-		"Connection with mission events",
-		"Personal planning with our team",
+/** Each partner level's benefits, from the 2027 sponsor flyer. */
+const tierBenefits: Record<string, string[]> = {
+	"bronze-sponsor": [
+		"Reserved table at the Annual Benefit Dinner",
+		"Recognition on the website",
+		"Recognition through social media",
+		"Recognition in annual impact materials",
+		"Recognition associated with sponsored events and programs",
+	],
+	"silver-sponsor": [
+		"Reserved corporate table at the Annual Benefit Dinner",
+		"Primary sponsor recognition for a designated event or program",
+		"Prominent logo placement on applicable event materials and social media",
+		"Recognition during opening remarks at the Annual Benefit Dinner",
+		"Featured partnership recognition throughout the year",
+		"Opportunity for company representatives to attend sponsored events when appropriate",
+	],
+	"gold-sponsor": [
+		"Reserved premium table at the Annual Benefit Dinner",
+		"Exclusive recognition as presenting sponsor of a designated experience or initiative",
+		"Highest level logo placement",
+		"Recognition across marketing, event, and impact materials and social media",
+		"Featured recognition during event program and remarks",
+		"Customized partnership opportunities",
 	],
 };
 const sponsorFaqs = [
@@ -107,17 +88,16 @@ export default async function SponsorPage() {
 			</section>
 			<section className="section" id="tiers">
 				<div className="container">
-					<p className="eyebrow">Sponsorship tiers</p>
-					<h2 className="display section-title">Choose your impact.</h2>
+					<p className="eyebrow">Partnership benefits</p>
+					<h2 className="display section-title">Choose your partnership level.</h2>
 					<div className="sponsor-grid">
 						{levels.map((level) => {
-							const details = tierDetails[level.slug] ?? customTier;
+							const benefits = tierBenefits[level.slug] ?? [];
 							return (
 								<article key={level.slug}>
 									<p className="eyebrow">{level.shortName}</p>
 									<h2 className="display">${level.price.toLocaleString()}+</h2>
-									<strong>{details.tagline}</strong>
-									{details.benefits.map((benefit) => (
+									{benefits.map((benefit) => (
 										<span key={benefit}>
 											<Check size={17} />
 											{benefit}

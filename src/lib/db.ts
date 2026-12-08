@@ -77,6 +77,20 @@ async function setupProducts() {
 		await db`INSERT INTO migrations (id) VALUES ('official-name-veterans-to-veteran') ON CONFLICT (id) DO NOTHING RETURNING id`;
 	if (officialNameMigration.length)
 		await db`UPDATE products SET name = replace(name, 'Veterans Outdoor Therapy', ${SITE_NAME}), short_name = replace(short_name, 'Veterans Outdoor Therapy', ${SITE_NAME}), description = replace(description, 'Veterans Outdoor Therapy', ${SITE_NAME}), updated_at = now()`;
+	// Bronze, Silver, and Gold become the 2027 sponsor flyer's partner levels, in
+	// place so their links and past orders still resolve. A tier the admin has
+	// already repriced is left alone.
+	const partnerLevelsMigration =
+		await db`INSERT INTO migrations (id) VALUES ('sponsor-partner-levels-2027') ON CONFLICT (id) DO NOTHING RETURNING id`;
+	if (partnerLevelsMigration.length) {
+		const levels: [string, string, number, number][] = [
+			["bronze-sponsor", "Event & Program Partner", 1000, 3000],
+			["silver-sponsor", "Signature Partner", 3000, 10000],
+			["gold-sponsor", "Presenting Partner", 5000, 15000],
+		];
+		for (const [slug, name, from, to] of levels)
+			await db`UPDATE products SET name = ${name}, short_name = ${name}, price = ${to}, updated_at = now() WHERE slug = ${slug} AND price = ${from}`;
+	}
 	const brokenProductImageMigration =
 		await db`INSERT INTO migrations (id) VALUES ('local-product-image-fallbacks') ON CONFLICT (id) DO NOTHING RETURNING id`;
 	if (brokenProductImageMigration.length) {
