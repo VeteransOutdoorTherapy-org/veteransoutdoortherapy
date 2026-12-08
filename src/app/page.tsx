@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, Handshake, Quotes, ShieldCheck } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, Compass, Handshake, Mountains, Quotes, UsersThree } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { MissionFilm } from "@/components/mission-film";
@@ -34,6 +34,10 @@ export default async function Home() {
 		.filter((event) => event.published && !event.over && event.endDate >= today)
 		.sort((a, b) => Number(b.featured) - Number(a.featured) || a.startDate.localeCompare(b.startDate) || a.sortOrder - b.sortOrder)
 		.slice(0, 3);
+	// Every 2027 trip on the calendar. None has dates yet, so they run in calendar order.
+	const season2027 = events
+		.filter((event) => event.published && !event.over && event.template === "adventure" && event.startDate.startsWith("2027"))
+		.sort((a, b) => a.startDate.localeCompare(b.startDate) || a.sortOrder - b.sortOrder);
 	return (
 		<>
 			<section className="hero has-edge">
@@ -56,6 +60,43 @@ export default async function Home() {
 				</div>
 				<SectionEdge color="#efece1" />
 			</section>
+			{season2027.length > 0 && (
+				<section className="season-band" id="season-2027" aria-labelledby="season-2027-title">
+					<div className="container">
+						<div className="season-head">
+							<div>
+								<p className="eyebrow">Just announced</p>
+								<h2 className="display section-title" id="season-2027-title">The 2027 season.</h2>
+							</div>
+							<div>
+								<p>Dates are still being set. Apply now, and the team will find where you fit.</p>
+								<div className="hero-actions">
+									<Link className="button orange" href="/application">
+										Apply for 2027 <ArrowRight size={18} />
+									</Link>
+									<Link className="text-link" href="/sponsorships">
+										Sponsor a 2027 trip <ArrowRight size={17} />
+									</Link>
+								</div>
+							</div>
+						</div>
+						<div className="season-grid">
+							{season2027.map((event) => (
+								<Link className="season-card" href={`/events/${event.slug}`} key={event.slug}>
+									<span className="season-image" style={imageFocusStyle(event)}>
+										<Image src={event.image} alt={`Images from ${event.title}`} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" />
+									</span>
+									<span className="season-copy">
+										<small>{event.location}</small>
+										<strong className="display">{event.title}</strong>
+										<span>{event.date}</span>
+									</span>
+								</Link>
+							))}
+						</div>
+					</div>
+				</section>
+			)}
 			<section className="mission-band">
 				<div className="container mission-grid">
 					<div className="mission-heading">
@@ -105,24 +146,42 @@ export default async function Home() {
 			<section className="impact">
 				<div className="container impact-grid">
 					<div>
-						<p className="eyebrow">Why outdoors</p>
-						<h2 className="display section-title">A different kind of support.</h2>
+						<p className="eyebrow">Real outcomes</p>
+						<h2 className="display section-title">Building more than events.</h2>
+						<p className="prose">The event may bring people together. The impact often happens afterward.</p>
 					</div>
 					<div className="impact-points">
 						<div>
-							<Compass size={30} />
-							<h3>Open country</h3>
-							<p>Long days outside, hard effort, and quiet when quiet is the thing that helps.</p>
-						</div>
-						<div>
 							<Handshake size={30} />
-							<h3>People who get it</h3>
-							<p>You go out with Veterans who carry the same thing, so nothing needs explaining.</p>
+							<h3>Connection</h3>
+							<p>
+								Participants who arrived as strangers left with trusted friendships and support networks that continued
+								long after the event concluded.
+							</p>
 						</div>
 						<div>
-							<ShieldCheck size={30} />
-							<h3>Sorted before you arrive</h3>
-							<p>Hosts, field access, licensing, and lodging are arranged well ahead of the dates.</p>
+							<Mountains size={30} />
+							<h3>Growth</h3>
+							<p>
+								Many participants challenged themselves through new outdoor experiences, learning skills they had never
+								attempted before and gaining confidence through achievement.
+							</p>
+						</div>
+						<div>
+							<UsersThree size={30} />
+							<h3>Community</h3>
+							<p>
+								Veterans and Gold Star family members connected with others who understood service, sacrifice, loss,
+								and transition.
+							</p>
+						</div>
+						<div>
+							<Compass size={30} />
+							<h3>Purpose</h3>
+							<p>
+								Participants discovered new opportunities to reconnect with interests, relationships, outdoor
+								recreation, volunteerism, and personal growth.
+							</p>
 						</div>
 					</div>
 				</div>

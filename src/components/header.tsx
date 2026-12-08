@@ -110,7 +110,7 @@ export function Header() {
 	return (
 		<>
 			<div className="notice">
-				Outdoor experiences for previously deployed Veterans and Gold Star families <Link href="/application">Apply now</Link>
+				Just announced: the 2027 season, from Alaska to the Flint Hills <Link href="/#season-2027">See the lineup</Link>
 			</div>
 			<header className={`site-header${atTop ? " at-top" : ""}${pinned || open ? "" : " header-away"}`}>
 				<SectionEdge color="var(--paper)" variant="a" below />

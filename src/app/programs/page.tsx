@@ -1,4 +1,4 @@
-import { Binoculars, Fish, Horse, Tree } from "@phosphor-icons/react/dist/ssr";
+import { Binoculars, Fish, Horse, Mountains } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
@@ -34,9 +34,10 @@ const programs = [
 		href: "/field-stories/coulter-lake-female-veteran-horseback-adventure-2026",
 	},
 	{
-		icon: Tree,
-		title: "Conservation",
-		copy: "Service-oriented outdoor days care for natural places while giving participants and partners a practical way to work side by side.",
+		icon: Mountains,
+		title: "Hiking and expeditions",
+		copy: "Mountain hikes in Alaska bring Veterans and Gold Star family members together on the trail, honoring service and sacrifice.",
+		href: "/events/alaska-pow-mountain-hike-2027",
 	},
 ];
 

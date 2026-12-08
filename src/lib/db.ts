@@ -220,6 +220,48 @@ async function setupEvents() {
 	await seedMissingEvent(db, "seed-past-snagging-2026", "missouri-paddlefish-snagging-2026");
 	await seedMissingEvent(db, "seed-past-benefit-dinner-2026", "wilderness-to-wellness-benefit-dinner-2026");
 	await seedMissingEvent(db, "seed-past-white-river-2026", "white-river-fly-fishing-2026");
+	// No 2027 trip has a host, guide, sponsor, or venue committed yet, so none is named,
+	// and the money line comes off what an applicant reads. Each change applies only
+	// where the field still holds the seeded text, so an edit made in the admin stays.
+	const unnamed2027Migration =
+		await db`INSERT INTO migrations (id) VALUES ('events-2027-no-names') ON CONFLICT (id) DO NOTHING RETURNING id`;
+	if (unnamed2027Migration.length) {
+		const changes: [string, string, string, string][] = [
+			["missouri-turkey-hunt-2027", "summary", "The Missouri Turkey Hunt returns for 2027 with the same sponsored land and guide support that made the inaugural hunt possible. Exact dates will be announced soon.", "The Missouri Turkey Hunt returns for 2027. Exact dates will be announced soon."],
+			["missouri-turkey-hunt-2027", "details", "Veterans from across the country join local landowners, guides, volunteers, and community supporters for the hunt each spring. Apply now to be considered once dates are confirmed.", "Veterans hunt turkey together in the Missouri woods."],
+			["flint-hills-kansas-turkey-hunt-2027", "details", "Veterans gather in the Flint Hills each spring for this sponsored hunt. Apply now to be considered once dates are confirmed.", "Veterans hunt turkey together in the Kansas Flint Hills."],
+			["coulter-lake-guest-ranch-2027", "details", "The ranch welcomes the group back in 2027. Apply now to be considered once dates are confirmed.", "Days in the saddle at Coulter Lake Guest Ranch in Colorado."],
+			["poker-run-2027", "summary", "The Poker Run returns to Head's Blacktop Harley-Davidson in 2027 to raise money for Veterans and Gold Star families. Exact date will be announced soon.", "The Poker Run returns in 2027 to raise money for Veterans and Gold Star families. Exact date will be announced soon."],
+			["poker-run-2027", "overview", "The Veteran's Outdoor Therapy Poker Run returns to Head's Blacktop Harley-Davidson in 2027, with an exact date to be announced.", "The Veteran's Outdoor Therapy Poker Run returns in 2027, with an exact date to be announced."],
+			["white-river-fly-fishing-2027", "summary", "The fly-fishing trip on Arkansas's White River returns for 2027, guided by an Army Veteran instructor. Exact dates will be announced soon.", "The fly-fishing trip on Arkansas's White River returns for 2027. Exact dates will be announced soon."],
+			["white-river-fly-fishing-2027", "details", "Veterans spend several days learning to fly fish on the White River with an Army Veteran instructor. Apply now to be considered once dates are confirmed.", "Veterans spend several days learning to fly fish on the White River."],
+			["white-river-fly-fishing-2027", "location", "Rainbow Drive Resort, White River, Arkansas", "White River, Arkansas"],
+			["missouri-snagging-trip-2027", "summary", "The annual Missouri paddlefish snagging trip returns for 2027, supported by VFW Post 2657 and their Riders Group. Exact dates will be announced soon.", "The annual Missouri paddlefish snagging trip returns for 2027 at Osceola. Exact dates will be announced soon."],
+			["missouri-snagging-trip-2027", "details", "Veterans spend days snagging paddlefish and evenings around the campfire. Apply now to be considered once dates are confirmed.", "Veterans spend days snagging paddlefish and evenings around the campfire."],
+			["missouri-turkey-hunt-2027", "overview", "Details and registration information are shared with selected participants. Travel, core gear, meals, and activities are funded by our donors and sponsors.", "Details are shared with selected participants once dates are confirmed."],
+			["flint-hills-kansas-turkey-hunt-2027", "overview", "Details and registration information are shared with selected participants. Travel, core gear, meals, and activities are funded by our donors and sponsors.", "Details are shared with selected participants once dates are confirmed."],
+			["coulter-lake-guest-ranch-2027", "overview", "Details and registration information are shared with selected participants. Travel, core gear, meals, and activities are funded by our donors and sponsors.", "Details are shared with selected participants once dates are confirmed."],
+			["white-river-fly-fishing-2027", "overview", "Details and registration information are shared with selected participants. Travel, core gear, meals, and activities are funded by our donors and sponsors.", "Details are shared with selected participants once dates are confirmed."],
+			["missouri-snagging-trip-2027", "overview", "Details and registration information are shared with selected participants. Travel, core gear, meals, and activities are funded by our donors and sponsors.", "Details are shared with selected participants once dates are confirmed."],
+		];
+		for (const [slug, column, from, to] of changes)
+			await db`UPDATE events SET ${db(column)} = ${to}, updated_at = now() WHERE slug = ${slug} AND ${db(column)} = ${from}`;
+	}
+	// Trip windows follow the state's published 2027 season, where there is one.
+	const stateSeasonsMigration =
+		await db`INSERT INTO migrations (id) VALUES ('events-2027-state-seasons') ON CONFLICT (id) DO NOTHING RETURNING id`;
+	if (stateSeasonsMigration.length) {
+		await db`UPDATE events SET date_label = 'Season April 14 - May 31, 2027 (trip dates TBA)', start_date = '2027-04-14'::date, end_date = '2027-05-31'::date, updated_at = now() WHERE slug = 'flint-hills-kansas-turkey-hunt-2027' AND date_label = 'Spring 2027 (dates TBA)'`;
+		await db`UPDATE events SET date_label = 'Season March 15 - April 30, 2027 (trip dates TBA)', start_date = '2027-03-15'::date, end_date = '2027-04-30'::date, updated_at = now() WHERE slug = 'missouri-snagging-trip-2027' AND date_label = 'Spring 2027 (dates TBA)'`;
+	}
+	// The 2027 sponsor flyer's schedule: three new trips, and the paddlefish trip's place.
+	await seedMissingEvent(db, "seed-tba-alaska-hike-2027", "alaska-pow-mountain-hike-2027");
+	await seedMissingEvent(db, "seed-tba-antelope-2027", "south-dakota-archery-antelope-hunt-2027");
+	await seedMissingEvent(db, "seed-tba-deer-hunt-2027", "missouri-deer-hunt-2027");
+	const snaggingOsceolaMigration =
+		await db`INSERT INTO migrations (id) VALUES ('snagging-2027-osceola') ON CONFLICT (id) DO NOTHING RETURNING id`;
+	if (snaggingOsceolaMigration.length)
+		await db`UPDATE events SET location = 'Osceola, Missouri', updated_at = now() WHERE slug = 'missouri-snagging-trip-2027' AND location = 'Missouri River, Missouri'`;
 	return db;
 }
 

@@ -42,7 +42,7 @@ export default async function EventsPage() {
 				<HeroCollage seed={2} />
 				<div className="container">
 					<Breadcrumbs light items={[{ label: "Home", href: "/" }, { label: "Events" }]} />
-					<p className="eyebrow">Field calendar and event archive</p>
+					<p className="eyebrow">Just announced: the 2027 season</p>
 					<h1 className="display">Upcoming Veteran hunts and outdoor experiences.</h1>
 					<p>Every trip is built around connection, challenge, and the quiet that only open country can provide.</p>
 				</div>

@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
 import { SponsorOpportunities } from "@/components/sponsor-opportunities";
 import { getProducts } from "@/lib/db";
-import { breadcrumbSchema, faqSchema, pageMetadata } from "@/lib/site";
+import { breadcrumbSchema, faqSchema, pageMetadata, SITE_NAME } from "@/lib/site";
 import { sponsorLogos, sponsors2026 } from "@/lib/sponsors";
 import { SponsorGlobe } from "@/components/sponsor-globe";
 import { HeroCollage } from "@/components/hero-collage";
@@ -92,11 +92,12 @@ export default async function SponsorPage() {
 				<HeroCollage seed={8} />
 				<div className="container">
 					<Breadcrumbs light items={[{ label: "Home", href: "/" }, { label: "Sponsorships" }]} />
-					<p className="eyebrow">Empower our heroes through nature</p>
-					<h1 className="display">Put your organization behind a fully funded outdoor experience.</h1>
+					<p className="eyebrow">Partnership opportunities</p>
+					<h1 className="display">Make the next opportunity possible.</h1>
 					<p>
-						Support the travel, lodging, meals, gear, field access, and shared time behind outdoor programs for
-						previously deployed Veterans and Gold Star families.
+						Choose an opportunity that aligns with your organization&apos;s mission and values. Whether supporting a
+						single experience or investing in long-term growth, every partnership helps create opportunities for
+						connection, growth, healing, and purpose.
 					</p>
 					<Link className="button orange" href="#tiers">
 						Explore sponsorships
@@ -134,12 +135,13 @@ export default async function SponsorPage() {
 			<section className="sponsor-proof">
 				<div className="container">
 					<div>
-						<p className="eyebrow">What sponsorship funds</p>
-						<h2 className="display">Travel. Gear. Meals. Time together.</h2>
+						<p className="eyebrow">Why sponsor</p>
+						<h2 className="display">More than an event.</h2>
 					</div>
 					<p>
-						Every level helps cover the practical details behind fully funded hunts, fishing trips, horseback camps,
-						hikes, and community events.
+						Your support helps Veterans and Gold Star families find trusted relationships, new skills, confidence, and
+						new opportunities for growth and purpose. It creates experiences that continue working long after the day
+						outdoors ends.
 					</p>
 					<Link className="button orange" href="/contact">
 						Build a custom partnership
@@ -172,12 +174,17 @@ export default async function SponsorPage() {
 			</section>
 			<section className="section sponsor-events-section">
 				<div className="container">
-					<p className="eyebrow">Annual sponsorship opportunities</p>
-					<h2 className="display section-title">There is always a mission to fund.</h2>
+					<p className="eyebrow">2027 sponsorship opportunities</p>
+					<h2 className="display section-title">Building opportunities for growth, connection, and purpose.</h2>
 					<p className="prose sponsor-events-intro">
-						Our core experiences return each year, with new opportunities added as hosts and funding allow. Sponsor the next cycle of a cause that fits your organization.
+						{SITE_NAME} is growing with intention: creating quality outdoor experiences where Veterans and Gold Star
+						families build relationships, confidence, skills, and renewed purpose. In 2027, support will help turn more
+						moments in the outdoors into lasting connection and community.
 					</p>
-					<SponsorOpportunities />
+					<h3 className="sponsor-group-title">Signature sponsorship opportunities</h3>
+					<SponsorOpportunities group="signature" />
+					<h3 className="sponsor-group-title">Program partnership opportunities</h3>
+					<SponsorOpportunities group="program" />
 				</div>
 			</section>
 			<section className="section faq-section">

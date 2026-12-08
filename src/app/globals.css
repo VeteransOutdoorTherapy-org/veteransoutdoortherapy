@@ -816,6 +816,90 @@ img {
 		width: 100%;
 	}
 }
+/* The 2027 lineup, straight under the hero: the season's news leads the page. */
+.season-band {
+	background: var(--ink);
+	color: var(--white);
+	padding-block: clamp(56px, 7vw, 90px);
+	scroll-margin-top: 90px;
+}
+.season-head {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	align-items: end;
+	gap: 24px 60px;
+	margin-bottom: 34px;
+}
+.season-head .section-title {
+	margin-bottom: 0;
+}
+.season-head p {
+	margin: 0 0 18px;
+	color: rgba(255, 255, 255, 0.82);
+	font-size: 1.08rem;
+}
+.season-grid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 14px;
+}
+.season-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.06);
+	color: inherit;
+	transition: transform 0.2s ease, background 0.2s ease;
+}
+.season-card:hover,
+.season-card:focus-visible {
+	transform: translateY(-4px);
+	background: rgba(255, 255, 255, 0.12);
+}
+.season-image {
+	position: relative;
+	display: block;
+	aspect-ratio: 4 / 3;
+}
+.season-image img {
+	object-fit: cover;
+	object-position: var(--focus, center);
+}
+.season-copy {
+	display: grid;
+	gap: 6px;
+	padding: 16px 18px 20px;
+}
+.season-copy small {
+	color: var(--orange);
+	font: 700 0.8rem var(--font-accent);
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.season-copy strong {
+	font-size: 1.35rem;
+	line-height: 1.1;
+}
+.season-copy span {
+	color: rgba(255, 255, 255, 0.72);
+	font-size: 0.92rem;
+}
+@media (max-width: 1100px) {
+	.season-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 700px) {
+	.season-head {
+		grid-template-columns: 1fr;
+	}
+}
+@media (max-width: 480px) {
+	.season-grid {
+		grid-template-columns: 1fr;
+	}
+}
 .impact {
 	background: #dedfd6;
 	padding-block: clamp(70px, 9vw, 110px);
@@ -1277,6 +1361,60 @@ img {
 }
 @media (max-width: 860px) {
 	.value-grid {
+		grid-template-columns: 1fr;
+	}
+}
+.compass-lede {
+	max-width: 680px;
+	margin: 12px auto 26px;
+	color: rgba(255, 255, 255, 0.86);
+	font-size: 1.08rem;
+}
+.founder-section {
+	background: var(--white);
+}
+.founder-story p {
+	margin: 0 0 1em;
+}
+.founder-byline {
+	display: grid;
+	gap: 2px;
+	border-left: 3px solid var(--orange);
+	padding-left: 14px;
+}
+.founder-byline span {
+	color: #46503f;
+	font-size: 0.95rem;
+}
+.pathway-grid {
+	grid-template-columns: repeat(4, 1fr);
+}
+.pathway-grid .eyebrow {
+	margin: 0;
+}
+.pathway-grid ul {
+	display: grid;
+	gap: 6px;
+	margin: 0;
+	padding-left: 18px;
+	color: #46503f;
+}
+.pathway-note {
+	border-top: 1px solid var(--line);
+	padding-top: 12px;
+	font-size: 0.92rem;
+	font-style: italic;
+}
+.pathway-programs {
+	margin-top: 28px;
+}
+@media (max-width: 1000px) {
+	.pathway-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+@media (max-width: 600px) {
+	.pathway-grid {
 		grid-template-columns: 1fr;
 	}
 }
@@ -2029,8 +2167,22 @@ img {
 }
 .sponsor-events {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-columns: repeat(4, 1fr);
 	gap: 14px;
+}
+.sponsor-group-title {
+	margin: 0 0 16px;
+	font: 700 1.1rem var(--font-body), sans-serif;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+.sponsor-events + .sponsor-group-title {
+	margin-top: 48px;
+}
+@media (max-width: 1100px) {
+	.sponsor-events {
+		grid-template-columns: repeat(2, 1fr);
+	}
 }
 .sponsor-events article {
 	display: flex;
@@ -2060,9 +2212,15 @@ img {
 	font: 700 1rem var(--font-accent);
 	text-transform: uppercase;
 }
+.sponsor-events article > small {
+	margin-top: 2px;
+	color: #46503f;
+	font: 600 0.82rem var(--font-accent);
+	text-transform: uppercase;
+}
 .sponsor-events h3 {
 	margin: 7px 0 10px;
-	font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+	font-size: clamp(1.5rem, 2.4vw, 1.9rem);
 }
 .sponsor-events p {
 	margin-bottom: 0;

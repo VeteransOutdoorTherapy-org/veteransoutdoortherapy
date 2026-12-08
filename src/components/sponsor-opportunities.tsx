@@ -4,50 +4,125 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { FACEBOOK_URL } from "@/lib/site";
 
 const uploads = "/wp-content/uploads";
 
 type Opportunity = {
 	title: string;
-	month: number;
-	monthLabel: string;
+	/** What the partnership costs, from the 2027 sponsor flyer. */
+	price: string;
+	/** The month the trip runs, zero-based, where it repeats on a known month. */
+	month?: number;
+	monthLabel?: string;
 	image: string;
 	copy: string;
 	recapHref?: string;
 	recapLabel?: string;
 };
 
-const opportunities: Opportunity[] = [
+/** Signature experiences, from the 2027 sponsor flyer. */
+const signatureOpportunities: Opportunity[] = [
 	{
 		title: "Annual Benefit Dinner",
+		price: "$10,000",
 		month: 2,
 		monthLabel: "March",
-		image: `${uploads}/2025/09/photo-049.jpg`,
-		copy: "Help underwrite the annual community gathering that introduces supporters to the mission and funds a new season outdoors.",
+		image: `${uploads}/2026/09/wilderness-to-wellness/dinner-03.jpg`,
+		copy: "Underwrites food and beverage for the primary fundraising event, which generates support for programs throughout the entire year.",
 		recapHref: "/field-stories/wilderness-to-wellness-benefit-dinner-2026",
 		recapLabel: "See last year's dinner",
 	},
 	{
-		title: "Missouri Spoonbill Fishing",
-		month: 2,
-		monthLabel: "March",
-		image: `${uploads}/2025/09/photo-023.jpg`,
-		copy: "Fund boats, lodging, meals, equipment, and time on the water for a recurring spring fishing experience with Veterans.",
-		recapHref: "/field-stories/missouri-paddlefish-snagging-2026",
+		title: "Colorado Horseback Adventure",
+		price: "$12,000",
+		month: 6,
+		monthLabel: "July",
+		image: `${uploads}/2026/09/horseback/horseback-01.jpg`,
+		copy: "A multi-day horseback riding experience: participant travel, lodging, and meals, horse expenses and equipment, and program activities.",
+		recapHref: "/field-stories/coulter-lake-female-veteran-horseback-adventure-2026",
 		recapLabel: "See last year's trip",
 	},
 	{
-		title: "Spring Turkey Hunts",
+		title: "South Dakota Archery Antelope Hunt",
+		price: "$12,000",
+		month: 8,
+		monthLabel: "September",
+		image: `${uploads}/2025/09/photo-130.jpg`,
+		copy: "An archery hunting experience: participant travel, lodging, and meals, out-of-state licenses and tags, transportation, and participant support.",
+		recapHref: "/events/rocky-point-archery-antelope-hunt-2026",
+		recapLabel: "See last year's hunt",
+	},
+	{
+		title: "POW / Gold Star Peak Expedition",
+		price: "$15,000+",
+		image: `${uploads}/2025/09/photo-055.jpg`,
+		copy: "Participant travel, lodging, and meals, safety equipment, and expedition expenses for Veterans and Gold Star families.",
+	},
+];
+
+/** Program partnerships, from the 2027 sponsor flyer, and the recurring events it does not price. */
+const programOpportunities: Opportunity[] = [
+	{
+		title: "White River Arkansas Trout Experience",
+		price: "$4,000",
+		month: 7,
+		monthLabel: "August",
+		image: `${uploads}/2026/09/fishing/fishing-04.jpg`,
+		copy: "Days on Arkansas's White River learning to fly fish for trout.",
+		recapHref: "/field-stories/white-river-fly-fishing-2026",
+		recapLabel: "See last year's trip",
+	},
+	{
+		title: "Missouri Turkey Hunt",
+		price: "$3,000–$4,000",
 		month: 3,
 		monthLabel: "April",
 		image: `${uploads}/2026/09/mo-turkey/underway-02.jpg`,
-		copy: "Support annual turkey hunts with travel, field access, guides, lodging, meals, and the gear participants need.",
+		copy: "A spring turkey hunt in the Missouri woods.",
 		recapHref: "/field-stories/missouri-turkey-hunt-2026",
 		recapLabel: "See last year's hunt",
 	},
 	{
+		title: "Flint Hills Kansas Turkey Hunt",
+		price: "$3,000–$4,000",
+		month: 4,
+		monthLabel: "May",
+		image: `${uploads}/2026/09/flint-hills/recap-04.jpg`,
+		copy: "A spring turkey hunt in the Kansas Flint Hills.",
+		recapHref: "/field-stories/flint-hills-kansas-turkey-hunt-2026",
+		recapLabel: "See last year's hunt",
+	},
+	{
+		title: "Missouri Paddlefish Snagging",
+		price: "Custom sponsorship",
+		month: 2,
+		monthLabel: "March",
+		image: `${uploads}/2025/09/photo-023.jpg`,
+		copy: "Boats, lodging, meals, equipment, and time on the water for a spring paddlefish trip at Osceola, Missouri.",
+		recapHref: "/field-stories/missouri-paddlefish-snagging-2026",
+		recapLabel: "See last year's trip",
+	},
+	{
+		title: "Archery Development Program",
+		price: "Custom sponsorship",
+		image: `${uploads}/2025/09/photo-099.jpg`,
+		copy: "Archery and outdoor recreation pathways for Veterans and Gold Star families.",
+	},
+	{
+		title: "Equine Development Program",
+		price: "Custom sponsorship",
+		image: `${uploads}/2025/09/photo-074.jpg`,
+		copy: "Horseback riding and horsemanship for Veterans and Gold Star families.",
+	},
+	{
+		title: "Community Building & Mentorship",
+		price: "Custom sponsorship",
+		image: `${uploads}/2025/09/photo-122.jpg`,
+		copy: "More volunteers and mentors, and stronger support networks for participants.",
+	},
+	{
 		title: "Veteran's Outdoor Therapy Poker Run",
+		price: "Custom sponsorship",
 		month: 5,
 		monthLabel: "June",
 		image: `${uploads}/events/poker-run.webp`,
@@ -55,33 +130,17 @@ const opportunities: Opportunity[] = [
 		recapHref: "/field-stories/second-annual-poker-run-2026",
 		recapLabel: "See last year's ride",
 	},
-	{
-		title: "Female Veteran Horseback Adventure",
-		month: 6,
-		monthLabel: "July",
-		image: `${uploads}/2026/09/horseback/horseback-01.jpg`,
-		copy: "Help provide ranch lodging, meals, riding support, and travel for an annual outdoor experience created for female Veterans.",
-		recapHref: "/field-stories/coulter-lake-female-veteran-horseback-adventure-2026",
-		recapLabel: "See last year's trip",
-	},
-	{
-		title: "Archery Antelope Hunt",
-		month: 8,
-		monthLabel: "September",
-		image: `${uploads}/2025/09/photo-130.jpg`,
-		copy: "Sponsor a recurring fall hunt built around ethical field practice, challenge, reflection, and connection in open country.",
-		recapHref: FACEBOOK_URL,
-		recapLabel: "See photos on Facebook",
-	},
 ];
 
-function nextCycle(month: number, monthLabel: string, now: Date | null) {
+function nextCycle(month: number | undefined, monthLabel: string | undefined, now: Date | null) {
+	if (month === undefined) return null;
 	if (!now) return `Annual ${monthLabel} cycle`;
 	const year = now.getMonth() > month ? now.getFullYear() + 1 : now.getFullYear();
 	return `Next cycle: ${monthLabel} ${year}`;
 }
 
-export function SponsorOpportunities() {
+export function SponsorOpportunities({ group }: { group: "signature" | "program" }) {
+	const opportunities = group === "signature" ? signatureOpportunities : programOpportunities;
 	const [currentDate, setCurrentDate] = useState<Date | null>(null);
 
 	useEffect(() => {
@@ -104,7 +163,8 @@ export function SponsorOpportunities() {
 					<div className="sponsor-event-image">
 						<Image src={opportunity.image} alt={`${opportunity.title} sponsorship opportunity`} fill sizes="(max-width: 800px) 100vw, 33vw" />
 					</div>
-					<span>{nextCycle(opportunity.month, opportunity.monthLabel, currentDate)}</span>
+					<span>{opportunity.price}</span>
+					{opportunity.month !== undefined && <small>{nextCycle(opportunity.month, opportunity.monthLabel, currentDate)}</small>}
 					<h3 className="display">{opportunity.title}</h3>
 					<p>{opportunity.copy}</p>
 					<div className="card-actions">
