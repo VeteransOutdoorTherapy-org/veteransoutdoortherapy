@@ -269,11 +269,12 @@ async function setupEvents() {
 		await db`UPDATE events SET summary = ${"The Flint Hills turkey hunt returns for 2027. Exact dates will be announced soon."}, updated_at = now() WHERE slug = 'flint-hills-kansas-turkey-hunt-2027' AND summary = ${"A fully funded turkey hunt in the Flint Hills returns for 2027, hosted again by Forest, Jardine, and Dru. Exact dates will be announced soon."}`;
 		await db`UPDATE events SET details = ${"Days in the saddle at Coulter Lake Guest Ranch in Colorado."}, updated_at = now() WHERE slug = 'coulter-lake-guest-ranch-2027' AND details = ${"Kelly and Forest Keith, Dina, and Maru return to host the group again in 2027. Apply now to be considered once dates are confirmed."}`;
 	}
-	// The deer hunt first went up with a photo from the Arizona elk hunt.
-	const deerHuntImageMigration =
-		await db`INSERT INTO migrations (id) VALUES ('deer-hunt-2027-camp-photo') ON CONFLICT (id) DO NOTHING RETURNING id`;
-	if (deerHuntImageMigration.length)
-		await db`UPDATE events SET image = '/wp-content/uploads/2026/09/mo-turkey/recap-05.jpg', updated_at = now() WHERE slug = 'missouri-deer-hunt-2027' AND image = '/wp-content/uploads/2026/01/photo-138.jpeg'`;
+	// The 2027 deer hunt is coming off the site until it is replaced. Unpublished, not
+	// deleted, so the admin can still edit it into the replacement.
+	const deerHuntUnpublishMigration =
+		await db`INSERT INTO migrations (id) VALUES ('deer-hunt-2027-unpublished') ON CONFLICT (id) DO NOTHING RETURNING id`;
+	if (deerHuntUnpublishMigration.length)
+		await db`UPDATE events SET published = false, featured = false, updated_at = now() WHERE slug = 'missouri-deer-hunt-2027'`;
 	// Trip windows follow the state's published 2027 season, where there is one.
 	const stateSeasonsMigration =
 		await db`INSERT INTO migrations (id) VALUES ('events-2027-state-seasons') ON CONFLICT (id) DO NOTHING RETURNING id`;
@@ -284,7 +285,6 @@ async function setupEvents() {
 	// The 2027 sponsor flyer's schedule: three new trips, and the paddlefish trip's place.
 	await seedMissingEvent(db, "seed-tba-alaska-hike-2027", "alaska-pow-mountain-hike-2027");
 	await seedMissingEvent(db, "seed-tba-antelope-2027", "south-dakota-archery-antelope-hunt-2027");
-	await seedMissingEvent(db, "seed-tba-deer-hunt-2027", "missouri-deer-hunt-2027");
 	const snaggingOsceolaMigration =
 		await db`INSERT INTO migrations (id) VALUES ('snagging-2027-osceola') ON CONFLICT (id) DO NOTHING RETURNING id`;
 	if (snaggingOsceolaMigration.length)
