@@ -566,7 +566,6 @@ img {
 }
 .mission-grid .eyebrow {
 	margin: 0;
-	color: #ef9b70;
 }
 .mission-copy {
 	max-width: 620px;
@@ -939,6 +938,16 @@ img {
 .eligibility-points p,
 .value-grid p {
 	color: #46503f;
+}
+/* These blocks gray their paragraphs, and an eyebrow is a paragraph; keep it orange. */
+.impact-points .eyebrow,
+.eligibility-points .eyebrow,
+.value-grid .eyebrow,
+.testimonial-cta .eyebrow,
+.giving-band .eyebrow,
+.sponsor-proof .eyebrow,
+.season-head .eyebrow {
+	color: var(--orange);
 }
 .impact-points > div {
 	display: grid;
@@ -1443,145 +1452,111 @@ img {
 	margin-top: -12px;
 }
 .pathway-activities {
-	margin-top: 44px;
+	margin-top: 56px;
 }
-.pathway-activities ul {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-	margin: 12px 0 16px;
-	padding: 0;
-	list-style: none;
+.pathway-activities-title {
+	margin: 0 0 12px;
+	font-size: clamp(1.5rem, 3vw, 2.2rem);
 }
-.pathway-activities li {
-	border: 1px solid var(--line);
-	border-radius: 999px;
-	background: var(--white);
-	padding: 8px 16px;
-	font-weight: 600;
-	font-size: 0.95rem;
+.pathway-activities .about-lead {
+	margin-bottom: 28px;
 }
-.pathway-activities .prose {
-	margin: 0;
+.pathway-paths {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 18px;
 }
-.pathway-table {
-	width: 100%;
-	margin-top: 30px;
-	border-collapse: separate;
-	border-spacing: 0;
+.pathway-path {
+	display: grid;
+	align-content: start;
+	gap: 14px;
 	border: 1px solid var(--line);
 	border-radius: 14px;
 	background: var(--white);
-	text-align: left;
+	padding: 28px 26px 30px;
 }
-.pathway-table thead th:first-child {
-	border-top-left-radius: 13px;
+.pathway-path > svg {
+	box-sizing: content-box;
+	width: 24px;
+	height: 24px;
+	padding: 13px;
+	border: 1px solid rgba(217, 95, 42, 0.28);
+	border-radius: 50%;
+	background: rgba(217, 95, 42, 0.1);
+	color: var(--orange);
 }
-.pathway-table thead th:last-child {
-	border-top-right-radius: 13px;
-}
-.pathway-table tbody tr:last-child > :first-child {
-	border-bottom-left-radius: 13px;
-}
-.pathway-table tbody tr:last-child > :last-child {
-	border-bottom-right-radius: 13px;
-}
-.pathway-table caption {
-	padding: 0 0 10px;
-	text-align: left;
-	font: 700 0.9rem var(--font-accent);
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
-}
-.pathway-table th,
-.pathway-table td {
-	border-top: 1px solid var(--line);
-	padding: 14px 18px;
-	vertical-align: top;
-}
-.pathway-table thead th {
-	border-top: 0;
-	background: var(--forest);
-	color: #fff;
-	font: 700 0.85rem var(--font-accent);
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-.pathway-table tbody th {
-	font-weight: 700;
-}
-.pathway-table td {
-	color: #46503f;
-}
-.close-band {
-	padding: 100px 0 76px;
-}
-.close-band > .container {
-	grid-template-columns: 1fr auto;
-}
-.close-band .hero-actions {
+.pathway-path h4 {
 	margin: 0;
+	font: 700 1.25rem/1.05 var(--font-body), sans-serif;
+	letter-spacing: -0.015em;
+	text-transform: uppercase;
+}
+.pathway-path ol {
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.pathway-path li {
+	position: relative;
+	padding: 0 0 20px 32px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+.pathway-path li:last-child {
+	padding-bottom: 0;
+}
+.pathway-path li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 4px;
+	box-sizing: border-box;
+	width: 12px;
+	height: 12px;
+	border: 2px solid var(--orange);
+	border-radius: 50%;
+	background: var(--white);
+}
+.pathway-path li:last-child::before {
+	background: var(--orange);
+}
+.pathway-path li::after {
+	content: "";
+	position: absolute;
+	left: 5px;
+	top: 16px;
+	bottom: -4px;
+	width: 2px;
+	background: rgba(217, 95, 42, 0.3);
+}
+.pathway-path li:last-child::after {
+	display: none;
+}
+.pathway-path li span {
+	display: block;
+	margin-bottom: 2px;
+	color: var(--orange);
+	font: 700 0.78rem var(--font-accent);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
 }
 .story-grid .hero-actions .text-link {
 	min-height: 44px;
+}
+@media (max-width: 1100px) {
+	.pathway-paths {
+		grid-template-columns: repeat(2, 1fr);
+	}
 }
 @media (max-width: 850px) {
 	.about-impact .story-image {
 		order: 2;
 		min-height: 280px;
 	}
-	.close-band > .container {
-		grid-template-columns: 1fr;
-	}
 }
-@media (max-width: 760px) {
-	.pathway-table,
-	.pathway-table caption,
-	.pathway-table tbody,
-	.pathway-table tr,
-	.pathway-table th,
-	.pathway-table td {
-		display: block;
-	}
-	.pathway-table thead {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-	.pathway-table {
-		border: 0;
-		background: transparent;
-	}
-	.pathway-table tr {
-		margin-bottom: 14px;
-		border: 1px solid var(--line);
-		border-radius: 14px;
-		background: var(--white);
-		overflow: hidden;
-	}
-	.pathway-table tbody th {
-		border-top: 0;
-		background: var(--forest);
-		color: #fff;
-	}
-	.pathway-table tbody tr:last-child > :first-child,
-	.pathway-table tbody tr:last-child > :last-child {
-		border-radius: 0;
-	}
-	.pathway-table td {
-		display: flex;
-		gap: 14px;
-		padding: 10px 18px;
-	}
-	.pathway-table td::before {
-		content: attr(data-stage);
-		flex: 0 0 64px;
-		color: var(--orange);
-		font: 700 0.8rem var(--font-accent);
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+@media (max-width: 600px) {
+	.pathway-paths {
+		grid-template-columns: 1fr;
 	}
 }
 @media (max-width: 1000px) {

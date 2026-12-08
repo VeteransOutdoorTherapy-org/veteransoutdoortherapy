@@ -21,6 +21,15 @@ Colored sections meet with a painted `SectionEdge`, drawn in the color of the se
 - A colored band you add, especially a dark one, gets its own edges: `<SectionEdge color={above} variant="a" flip />` and `<SectionEdge color={below} variant="b" />`, on a section with the `has-edge` class.
 - Before calling layout work done, look at every join you touched in a rendered screenshot, at the top and bottom of each changed section.
 
+- Never end a page on a dark band directly above the dark footer: ink on ink reads as one slab, with no join to see. Close with the light band the event pages use, `<section className="giving-band light event-cta-band">`, and paint the section above it with `<SectionEdge color="#e4e6df" variant="a" />` on a `has-edge` section. A new layout rule for a band must also come after `.giving-band > .container` in globals.css, or that older rule wins and squeezes the layout.
+
+# Eyebrows
+
+Eyebrows (`.eyebrow`) are always our orange, `var(--orange)`, never gray or green. A container that grays its paragraphs (`.value-grid p`, `.giving-band p`, `.testimonial-cta p`) also grays the eyebrow inside it, because an eyebrow is a `<p>` and the container's rule is more specific. When you put an eyebrow in a new container, add that container to the "keep it orange" rule in globals.css (the one listing `.value-grid .eyebrow`).
+
+- The only deliberate exceptions are lighter tints on dark backgrounds, for legibility: the home hero (`#f4a071`) and the About page's green band (`#f7a77a`). Anything else that is not orange is a bug.
+- After adding or moving an eyebrow, check its computed color in the browser, which should be `rgb(217, 95, 42)`, rather than trusting the stylesheet.
+
 # Writing copy for this site
 
 This section governs every word a visitor reads: page copy, headings, event and field-story text, captions, alt text, meta descriptions, button labels, and the seed and database values behind them. Write the way the organization sees things, not the way a generic nonprofit site sounds.

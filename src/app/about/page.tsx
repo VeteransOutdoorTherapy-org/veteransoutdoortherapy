@@ -1,3 +1,4 @@
+import { Fish, Horse, Mountains, Target } from "@phosphor-icons/react/dist/ssr";
 import Image from "next/image";
 import Link from "next/link";
 import { MissionFilm } from "@/components/mission-film";
@@ -28,20 +29,12 @@ const pathway = [
 	},
 ];
 
-const activities = [
-	"Archery and hunting",
-	"Horseback riding and horsemanship",
-	"Fishing",
-	"Hiking and expeditions",
-	"Mentorship through service",
-];
-
 /** How one activity can grow, a step for each stage. */
-const examples = [
-	{ activity: "Archery", steps: ["Fundamentals", "TAC / 3D shoots", "Hunts", "Mentor"] },
-	{ activity: "Horseback riding", steps: ["Horsemanship", "Trail riding", "Extended adventures", "Support others"] },
-	{ activity: "Fishing", steps: ["Learn techniques", "Guided trips", "Advanced adventures", "Mentor"] },
-	{ activity: "Hiking and expeditions", steps: ["Local hikes", "Weekend adventures", "Major expeditions", "Encourage others"] },
+const paths = [
+	{ icon: Target, activity: "Archery", steps: ["Fundamentals", "TAC / 3D shoots", "Hunts", "Mentor"] },
+	{ icon: Horse, activity: "Horseback riding", steps: ["Horsemanship", "Trail riding", "Extended adventures", "Support others"] },
+	{ icon: Fish, activity: "Fishing", steps: ["Learn techniques", "Guided trips", "Advanced adventures", "Mentor"] },
+	{ icon: Mountains, activity: "Hiking and expeditions", steps: ["Local hikes", "Weekend adventures", "Major expeditions", "Encourage others"] },
 ];
 
 const impact = [
@@ -148,7 +141,7 @@ export default function AboutPage() {
 				</div>
 				<SectionEdge color="var(--paper)" variant="b" />
 			</section>
-			<section className="section" aria-labelledby="pathway-title">
+			<section className="section has-edge" aria-labelledby="pathway-title">
 				<div className="container">
 					<p className="eyebrow">Crawl · Walk · Run · Lead</p>
 					<h2 className="display section-title" id="pathway-title">A pathway to connection, growth, and purpose.</h2>
@@ -172,46 +165,36 @@ export default function AboutPage() {
 						))}
 					</div>
 					<div className="pathway-activities">
-						<p className="eyebrow">One mission, many ways in</p>
-						<ul>
-							{activities.map((activity) => (
-								<li key={activity}>{activity}</li>
+						<h3 className="display pathway-activities-title">What a pathway can look like.</h3>
+						<p className="about-lead">The activity is not the destination; growth, connection, and purpose are the goal.</p>
+						<div className="pathway-paths">
+							{paths.map(({ icon: Icon, activity, steps }) => (
+								<div className="pathway-path" key={activity}>
+									<Icon size={30} />
+									<h4>{activity}</h4>
+									<ol>
+										{steps.map((step, index) => (
+											<li key={step}>
+												<span>{pathway[index].stage}</span>
+												{step}
+											</li>
+										))}
+									</ol>
+								</div>
 							))}
-						</ul>
-						<p className="prose">The activity is not the destination; growth, connection, and purpose are the goal.</p>
+						</div>
 					</div>
-					<table className="pathway-table">
-						<caption>What a pathway can look like</caption>
-						<thead>
-							<tr>
-								<th scope="col">Activity</th>
-								{pathway.map(({ stage }) => (
-									<th scope="col" key={stage}>{stage}</th>
-								))}
-							</tr>
-						</thead>
-						<tbody>
-							{examples.map(({ activity, steps }) => (
-								<tr key={activity}>
-									<th scope="row">{activity}</th>
-									{steps.map((step, index) => (
-										<td data-stage={pathway[index].stage} key={step}>{step}</td>
-									))}
-								</tr>
-							))}
-						</tbody>
-					</table>
 				</div>
+				<SectionEdge color="#e4e6df" variant="a" />
 			</section>
-			<section className="giving-band close-band has-edge">
-				<SectionEdge color="var(--paper)" variant="a" flip />
+			<section className="giving-band light event-cta-band">
 				<div className="container">
 					<h2 className="display">One mission. Multiple opportunities for growth and connection.</h2>
 					<div className="hero-actions">
 						<Link className="button orange" href="/application">
 							Find your adventure
 						</Link>
-						<Link className="button hero-secondary" href="/sponsorships">
+						<Link className="button secondary" href="/sponsorships">
 							Sponsor a trip
 						</Link>
 					</div>
