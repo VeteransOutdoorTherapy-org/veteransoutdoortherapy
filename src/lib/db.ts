@@ -234,6 +234,15 @@ async function setupEvents() {
 	await seedMissingEvent(db, "seed-past-snagging-2026", "missouri-paddlefish-snagging-2026");
 	await seedMissingEvent(db, "seed-past-benefit-dinner-2026", "wilderness-to-wellness-benefit-dinner-2026");
 	await seedMissingEvent(db, "seed-past-white-river-2026", "white-river-fly-fishing-2026");
+	// The 2026 antelope hunt's page was still using a photo from the 2025 hunt, and the
+	// 2027 antelope event a 2025 photo too. Each changes only while it still holds that
+	// photo, so a later pick in the admin stays.
+	const antelopePhotosMigration =
+		await db`INSERT INTO migrations (id) VALUES ('antelope-event-2026-photos') ON CONFLICT (id) DO NOTHING RETURNING id`;
+	if (antelopePhotosMigration.length) {
+		await db`UPDATE events SET image = '/wp-content/uploads/2026/09/antelope-sd/hero.jpg', updated_at = now() WHERE slug = 'rocky-point-archery-antelope-hunt-2026' AND image = '/wp-content/uploads/2025/09/photo-130.jpg'`;
+		await db`UPDATE events SET image = '/wp-content/uploads/2026/09/antelope-sd/antelope-26-790528981.jpg', updated_at = now() WHERE slug = 'south-dakota-archery-antelope-hunt-2027' AND image = '/wp-content/uploads/2025/09/photo-083.jpg'`;
+	}
 	// The 2026 snagging trip's card leads with the campfire photo, like its field note.
 	// Only a card still on the original catch photo changes, so a later pick in the
 	// admin stays.

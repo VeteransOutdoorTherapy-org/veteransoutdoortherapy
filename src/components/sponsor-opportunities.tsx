@@ -45,7 +45,7 @@ const signatureOpportunities: Opportunity[] = [
 		title: "South Dakota Archery Antelope Hunt",
 		month: 8,
 		monthLabel: "September",
-		image: `${uploads}/2025/09/photo-130.jpg`,
+		image: `${uploads}/2026/09/antelope-sd/hero.jpg`,
 		copy: "An archery hunting experience: participant travel, lodging, and meals, out-of-state licenses and tags, transportation, and participant support.",
 		recapHref: "/events/rocky-point-archery-antelope-hunt-2026",
 		recapLabel: "See last year's hunt",

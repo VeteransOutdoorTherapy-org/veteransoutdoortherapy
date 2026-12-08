@@ -540,7 +540,7 @@ export const events: Event[] = [
 		date: "2027 (dates TBA)",
 		startDate: "2027-09-01",
 		endDate: "2027-09-30",
-		image: `${uploads}/2025/09/photo-083.jpg`,
+		image: `${uploads}/2026/09/antelope-sd/antelope-26-790528981.jpg`,
 		type: "Archery antelope hunt",
 		location: "South Dakota",
 		summary: "The archery antelope hunt returns to the South Dakota prairie in 2027. Exact dates will be announced soon.",
