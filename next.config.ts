@@ -18,11 +18,12 @@ const nextConfig: NextConfig = {
 		// never through Vercel's per-transformation image optimizer.
 		loader: "custom",
 		loaderFile: "./src/lib/image-loader.ts",
-		remotePatterns: [
-			{ protocol: "https", hostname: "veteransoutdoortherapy.org", pathname: "/wp-content/uploads/**" },
-			{ protocol: "https", hostname: "images.unsplash.com" },
-			{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" },
-		],
+		// No remotePatterns: the loader hands remote images to the browser as they are,
+		// so the only thing an allowed host did was let /_next/image fetch and
+		// transform it for anyone who asked. Requests for /_next/image itself, from old
+		// links and scrapers, are redirected to the WebP copies in vercel.json: Next
+		// keeps its own redirects off /_next paths, and Vercel answers the optimizer
+		// before src/proxy.ts runs.
 	},
 	// Photos never change at the same path, so browsers can keep them for 30 days
 	// instead of rechecking with Vercel on every page view.

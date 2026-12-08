@@ -1,5 +1,4 @@
-import { type NextRequest, NextResponse } from "next/server";
-import imageLoader from "@/lib/image-loader";
+import { NextResponse } from "next/server";
 
 /**
  * Turns away crawlers that bring the site nothing — SEO-tool scrapers, data and
@@ -22,24 +21,8 @@ import imageLoader from "@/lib/image-loader";
  * is written out here. Next wraps it as ^…$ and matches case-sensitively, hence
  * the leading and trailing .* and the exact spelling of each token.
  */
-export function proxy(request: NextRequest) {
-	if (request.nextUrl.pathname === "/_next/image") return retireImageOptimizer(request);
+export function proxy() {
 	return new NextResponse(null, { status: 403 });
-}
-
-/**
- * The site's pages stopped using Vercel's image optimizer in November, but the
- * endpoint still answered anyone who called it, and the /_next/image URLs that
- * search engines and scrapers stored from before kept billing a transformation
- * and a cache write apiece. Each one now goes to the matching build-time WebP
- * copy, permanently, so the optimizer never runs; anything without a copy,
- * remote URLs included, is turned away.
- */
-function retireImageOptimizer(request: NextRequest) {
-	const src = request.nextUrl.searchParams.get("url") ?? "";
-	const copy = imageLoader({ src, width: Number(request.nextUrl.searchParams.get("w")) || 960 });
-	if (copy === src) return new NextResponse(null, { status: 404 });
-	return NextResponse.redirect(new URL(copy, request.url), 308);
 }
 
 export const config = {
@@ -57,8 +40,6 @@ export const config = {
 				},
 			],
 		},
-		// Every request for the retired image optimizer, from anyone.
-		"/_next/image",
 		// Every real browser sends a user agent; a request without one is a script.
 		{ source: "/((?!api/).*)", missing: [{ type: "header", key: "user-agent" }] },
 	],
