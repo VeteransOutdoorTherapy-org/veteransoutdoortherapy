@@ -10,13 +10,13 @@ The site is a Next.js 16 App Router application using React 19 and TypeScript. I
 | --- | --- | --- |
 | Web application | Next.js 16, React 19, TypeScript | Pages, server rendering, forms, route handlers, metadata |
 | Styling | Global CSS in `src/app/globals.css` | Layout, responsive design, admin and public presentation |
-| Database | Neon Postgres via `@neondatabase/serverless` | Products, events, testimonials, gallery metadata, orders, submissions |
+| Database | Supabase Postgres via `postgres` (postgres.js) | Products, events, testimonials, gallery metadata, orders, submissions |
 | Uploaded media | Vercel Blob | Public URLs for newly uploaded product, event, testimonial, and gallery files |
 | Checkout | PayPal Checkout APIs and React SDK | Browser checkout plus server-side amount/payment verification |
 | Email | Nodemailer over SMTP | Contact, paid-order, confirmation, and shipment messages |
 | Hosting | Vercel | Production deployment, environment variables, and server execution |
 
-The private admin area is server-protected. The public site can display seed content without a database, but persistent editing requires Neon. Uploads require Blob configuration.
+The private admin area is server-protected. The public site can display seed content without a database, but persistent editing requires the database. Uploads require Blob configuration.
 
 ## 2. Plain-language administrator guide
 
@@ -87,7 +87,7 @@ If mail is missing, check spam/junk, the destination address, SMTP credentials, 
 2. The administrator submits a native HTML form.
 3. A server action in `src/app/admin/actions.ts` checks `isAdmin()` again.
 4. Input is normalized and files are uploaded to Blob if present.
-5. The action writes through `src/lib/db.ts` to Neon.
+5. The action writes through `src/lib/db.ts` to Supabase.
 6. `revalidatePath()` invalidates affected routes.
 7. The action redirects to the admin view with a status query parameter.
 
@@ -95,7 +95,7 @@ Authorization is checked inside every server action; a hidden field or private p
 
 ### Gallery flow
 
-`src/lib/data.ts` contains the curated local fallback manifest. `getGalleryImages()` creates `gallery_images` when Neon is configured and seeds it when empty. Thereafter the database is the source of truth. New files use the Blob `gallery/` prefix and the public URL is stored in Neon. `getPublishedGalleryImages()` powers the public page.
+`src/lib/data.ts` contains the curated local fallback manifest. `getGalleryImages()` creates `gallery_images` when the database is configured and seeds it when empty. Thereafter the database is the source of truth. New files use the Blob `gallery/` prefix and the public URL is stored in the database. `getPublishedGalleryImages()` powers the public page.
 
 ### Checkout flow
 

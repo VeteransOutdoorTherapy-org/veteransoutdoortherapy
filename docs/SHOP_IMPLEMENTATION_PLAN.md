@@ -13,7 +13,7 @@ The current shop provides:
 - Product pages with product name, description, price, image, and optional sizes.
 - A browser-local cart stored in `localStorage`.
 - PayPal order creation and capture routes.
-- Product records in Neon with `sizes` and one optional `stock` number.
+- Product records in the database with `sizes` and one optional `stock` number.
 - An admin product editor.
 - Contact-form email through SMTP to `CONTACT_EMAIL_TO`.
 
@@ -40,7 +40,7 @@ For every successful purchase, the organization must receive a readable email at
 - Subtotal, shipping, tax if applicable, and total paid.
 - Any customer order notes.
 
-The same information must be saved in Neon so the organization can retrieve it even if an email is lost.
+The same information must be saved in the database so the organization can retrieve it even if an email is lost.
 
 ## Staged implementation
 
@@ -359,4 +359,4 @@ Each stage must be verified before the next stage begins:
 
 ## Implementation rule
 
-The browser cart is for convenience only. Neon and PayPal are the authoritative sources for order validation and payment state. The site must never treat a client-side success callback alone as proof that an order was paid.
+The browser cart is for convenience only. The database and PayPal are the authoritative sources for order validation and payment state. The site must never treat a client-side success callback alone as proof that an order was paid.

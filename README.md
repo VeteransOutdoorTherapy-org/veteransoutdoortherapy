@@ -1,6 +1,6 @@
 # Veteran's Outdoor Therapy
 
-A Vercel-ready nonprofit and ecommerce site built with Next.js 16, React 19, Neon Postgres, Vercel Blob, and PayPal Checkout.
+A Vercel-ready nonprofit and ecommerce site built with Next.js 16, React 19, Supabase Postgres, Vercel Blob, and PayPal Checkout.
 
 ## Local development
 
@@ -13,13 +13,13 @@ Copy `.env.example` to `.env.local` and fill in the service credentials. The com
 
 ## Free-tier services
 
-1. Create a Neon Postgres database and add `DATABASE_URL` in Vercel.
+1. Create a Supabase project and add its transaction pooler connection string (port 6543) as `DATABASE_URL` in Vercel.
 2. Enable Vercel Blob and add `BLOB_READ_WRITE_TOKEN`.
 3. Create a PayPal developer app. Use sandbox credentials until test orders pass, then switch `PAYPAL_API_BASE` to `https://api-m.paypal.com` with live credentials.
 4. Set `ADMIN_USERNAME` and a strong `ADMIN_PASSWORD` in Vercel.
 5. Set `NEXT_PUBLIC_SITE_URL=https://veteransoutdoortherapy.org`.
 
-The catalog works from seed data without Neon. Product writes and form submissions intentionally require the database. Image uploads intentionally require Blob. Checkout is hidden until a public PayPal client ID is present.
+The catalog works from seed data without a database. Product writes and form submissions intentionally require the database. Image uploads intentionally require Blob. Checkout is hidden until a public PayPal client ID is present.
 
 ## Commands
 

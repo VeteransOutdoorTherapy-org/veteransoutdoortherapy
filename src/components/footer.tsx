@@ -49,7 +49,6 @@ export function Footer() {
 			</div>
 			<div className="container footer-bottom">
 				<span>© {new Date().getFullYear()} {SITE_NAME} · 501(c)(3) nonprofit · EIN {EIN}</span>
-				<Link href="/admin">Admin</Link>
 			</div>
 		</footer>
 	);

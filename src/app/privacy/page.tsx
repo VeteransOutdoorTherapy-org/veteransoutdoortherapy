@@ -31,7 +31,7 @@ export default function PrivacyPage() {
 					<h2>How information is used</h2>
 					<p>Information may be used to answer inquiries, review applications, coordinate outdoor experiences, process donations or purchases, provide order support, maintain records, and protect the website and its users.</p>
 					<h2>Service providers</h2>
-					<p>This website uses Jotform for applications, Zeffy for online donations, PayPal for commerce payments, Vercel for website hosting and file services, and Neon for application data storage. Those providers process information under their own privacy terms and security practices.</p>
+					<p>This website uses Jotform for applications, Zeffy for online donations, PayPal for commerce payments, Vercel for website hosting and file services, and Supabase for application data storage. Those providers process information under their own privacy terms and security practices.</p>
 					<h2>Applications and sensitive details</h2>
 					<p>Program applications may request service history, contact details, participation needs, and other information needed to review or coordinate an experience. Please do not send sensitive information through general email or the contact form unless the team specifically requests it through an appropriate channel.</p>
 					<h2>Retention and requests</h2>

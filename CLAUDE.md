@@ -4,10 +4,14 @@
 
 The GitHub repo is public so that Vercel's free Hobby plan will deploy it: Hobby refuses private repos owned by a GitHub organization. Anyone can read every file and every past commit, so treat each commit as published.
 
-- Never commit secrets: database URLs, API keys, tokens, passwords, PayPal or SMTP credentials. They live in Vercel environment variables and the git-ignored `.env.local`; `.env.example` holds blank or placeholder values only.
+- Never commit secrets: database URLs, API keys, tokens, passwords, PayPal or SMTP credentials. They live in Vercel environment variables and the git-ignored `.env` and `.env.local` files; `.env.example` holds blank or placeholder values only.
 - Never commit personal data: participants' or applicants' surnames, emails, phone numbers, addresses, service records, order or customer details, or raw source documents such as testimonial write-ups. The site shows testimonial authors by first name (`publicName`); store no more than that in new seed data.
 - Removing something in a later commit does not unpublish it; it stays in the history. Check a change before committing it, not after.
-- Production data stays in the Neon database. Read it with scripts that print to the terminal, and never write query results into the repo.
+- Production data stays in the Supabase database. Read it with scripts that print to the terminal, and never write query results into the repo.
+
+# Database
+
+Production data lives in Supabase Postgres. The site moved off Neon; Neon is no longer the database of record, and anything that still points at Neon is stale. `src/lib/db.ts` talks to whatever `DATABASE_URL` names through the provider-neutral `postgres` (postgres.js) client, with `prepare: false` for Supabase's transaction pooler. Do not add a provider-specific driver such as `@neondatabase/serverless` or `@supabase/supabase-js` for database queries.
 
 # Commits
 
