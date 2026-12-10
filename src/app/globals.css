@@ -573,6 +573,16 @@ img {
 	font-size: 1.08rem;
 	line-height: 1.8;
 }
+.mission-copy p {
+	margin: 0;
+}
+.mission-copy p + p {
+	margin-top: 1em;
+}
+.mission-copy strong {
+	color: var(--orange);
+	font-weight: 600;
+}
 .healing-section,
 .mission-film {
 	background: #e4e6df;

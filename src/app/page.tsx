@@ -4,9 +4,9 @@ import Link from "next/link";
 import { MissionFilm } from "@/components/mission-film";
 import { SectionEdge } from "@/components/section-edge";
 import { ProductCard } from "@/components/product-card";
-import { contributionCopy, imageFocusStyle, mission } from "@/lib/data";
+import { contributionCopy, imageFocusStyle } from "@/lib/data";
 import { getEvents, getProducts } from "@/lib/db";
-import { pageMetadata } from "@/lib/site";
+import { pageMetadata, SITE_NAME } from "@/lib/site";
 import { sponsors2026 } from "@/lib/sponsors";
 import { SponsorRibbon } from "@/components/sponsor-ribbon";
 
@@ -54,7 +54,7 @@ export default async function Home() {
 							Find your adventure <ArrowRight size={18} />
 						</Link>
 						<Link className="button hero-secondary" href="/donate">
-							Fund a trip
+							Fund an experience
 						</Link>
 					</div>
 				</div>
@@ -66,7 +66,26 @@ export default async function Home() {
 						<p className="eyebrow">Our mission</p>
 						<h2 className="display">Service deserves more than thanks.</h2>
 					</div>
-					<p className="mission-copy">{mission}</p>
+					<div className="mission-copy">
+						<p>
+							At {SITE_NAME}, we provide fully paid for Outdoor Adventures for America&apos;s heroes in a way to{" "}
+							<strong>honor the service of those who have faced combat</strong> and, in some cases, incurred the wounds of
+							War (We also serve <strong>Gold Star families</strong> and children). These outdoor experiences offer a unique
+							combination of physical activity, camaraderie, and emotional healing, allowing participants to reconnect with
+							nature and themselves. Engaging in activities such as{" "}
+							<strong>hiking, fishing, hunting, and equine therapy</strong> not only serves as a refreshing escape from daily
+							life but also creates opportunities for reflection and bonding with fellow Veterans who share similar
+							experiences and challenges.
+						</p>
+						<p>
+							These adventures can{" "}
+							<strong>
+								greatly reduce stress, enhance mental well-being, and cultivate a sense of community and resilience
+							</strong>
+							, ultimately aiding in the transition to civilian life. By focusing on the well-being of our nation&apos;s
+							heroes, we recognize their sacrifices and contribute positively to their healing and personal growth journey.
+						</p>
+					</div>
 				</div>
 			</section>
 			{season2027.length > 0 && (
