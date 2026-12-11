@@ -171,7 +171,7 @@ export default async function Home() {
 						<h2 className="display section-title">Building more than events.</h2>
 						<p className="prose">The event may bring people together. The impact often happens afterward.</p>
 					</div>
-					<div className="impact-points">
+					<div className="value-grid">
 						<div>
 							<Handshake size={30} />
 							<h3>Connection</h3>

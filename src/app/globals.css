@@ -920,25 +920,13 @@ img {
 .impact-grid .prose {
 	max-width: 620px;
 }
-.impact-points {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	column-gap: clamp(32px, 5vw, 70px);
-}
-/* Side-by-side points share a row height; keep each title at the top of its cell. */
-.impact-points > div {
-	align-content: start;
-}
-@media (max-width: 760px) {
-	.impact-points {
-		grid-template-columns: 1fr;
-	}
+.impact-grid .value-grid {
+	margin-top: 0;
 }
 /* One treatment for every icon/title/copy block on the site: the icon in a
    medallion, the title in the display face so it out-ranks its paragraph, and
    the copy in muted ink. Styling the svg directly avoids a wrapper element in
    five different files. */
-.impact-points svg,
 .eligibility-points svg,
 .value-grid > div > svg {
 	box-sizing: content-box;
@@ -950,7 +938,6 @@ img {
 	background: rgba(217, 95, 42, 0.1);
 	color: var(--orange);
 }
-.impact-points h3,
 .eligibility-points h3,
 .value-grid h2,
 .value-grid h3 {
@@ -960,13 +947,11 @@ img {
 	line-height: 1.05;
 	text-transform: uppercase;
 }
-.impact-points p,
 .eligibility-points p,
 .value-grid p {
 	color: #46503f;
 }
 /* These blocks gray their paragraphs, and an eyebrow is a paragraph; keep it orange. */
-.impact-points .eyebrow,
 .eligibility-points .eyebrow,
 .value-grid .eyebrow,
 .testimonial-cta .eyebrow,
@@ -974,24 +959,6 @@ img {
 .sponsor-proof .eyebrow,
 .season-head .eyebrow {
 	color: var(--orange);
-}
-.impact-points > div {
-	display: grid;
-	grid-template-columns: 52px 1fr;
-	gap: 10px 20px;
-	border-top: 1px solid #a9ada2;
-	padding: 26px 0;
-}
-.impact-points svg {
-	grid-row: 1 / 3;
-}
-.impact-points h3 {
-	margin: 0;
-	font-size: 1.32rem;
-	align-self: center;
-}
-.impact-points p {
-	margin: 0;
 }
 .field-film {
 	background: var(--ink);
