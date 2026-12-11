@@ -52,6 +52,8 @@ Quote verbatim wherever a full mission statement belongs. Derive shorter version
 
 The mission's "fully paid for" and "Soldiers who have faced combat" are mission language. They do not license "fully funded" in applicant copy, and they do not narrow eligibility (see below). Ask before carrying either phrase somewhere new.
 
+The homepage's Our mission band carries the organization's edited version of this statement, which says "fully funded Outdoor Adventures" in place of "fully paid for". The organization is working toward making fully funded experiences real and wants its mission to say so. Keep that wording there, and do not change it back.
+
 ## Core narrative (Crawl-Walk-Run-Lead)
 
 From the organization's Crawl-Walk-Run-Lead Framework, with names and terms corrected to the site's conventions. It is the source for grant and donor copy; public pages take its ideas, not its wording.
@@ -95,7 +97,7 @@ The framework carries grant and program-management language: safety first, quali
 
 ## Money
 
-- Never tell a participant the organization covers their personal costs. No "no trip fee", "we pay your gas", "we'll get you gear", "selected applicants pay nothing", and no "fully funded" anywhere an applicant reads it.
+- Never tell a participant the organization covers their personal costs. No "no trip fee", "we pay your gas", "we'll get you gear", "selected applicants pay nothing", and no "fully funded" anywhere an applicant reads it. The one exception is the mission statement in the homepage's Our mission band, which says "fully funded Outdoor Adventures"; do not carry the phrase anywhere else.
 - Do not overcorrect with statements of what the applicant owes. In applicant copy, say nothing about money and talk about the experience.
 - No experience's or program's dollar total is public: its sponsorship card names what it covers and when it runs, never a total. Only the partner levels' prices are public.
 - Donor and sponsor copy may say what a gift pays for: tags, licenses, lodging, meals, guides, gear that stays with the program, fuel for the trucks and boats. Describe what the gift makes possible ("holds a place in the field for a Veteran"), not what the participant avoids paying. Never name the cancellation cost publicly.
