@@ -556,9 +556,9 @@ img {
 }
 .mission-grid {
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	align-items: start;
-	gap: clamp(40px, 8vw, 110px);
+	justify-items: center;
+	gap: 28px;
+	text-align: center;
 }
 .mission-grid h2 {
 	margin: 8px 0 0;
@@ -568,7 +568,7 @@ img {
 	margin: 0;
 }
 .mission-copy {
-	max-width: 620px;
+	max-width: 960px;
 	margin: 0;
 	font-size: 1.08rem;
 	line-height: 1.8;
@@ -915,8 +915,24 @@ img {
 }
 .impact-grid {
 	display: grid;
-	grid-template-columns: 1fr 1.1fr;
-	gap: 70px;
+	gap: 36px;
+}
+.impact-grid .prose {
+	max-width: 620px;
+}
+.impact-points {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: clamp(32px, 5vw, 70px);
+}
+/* Side-by-side points share a row height; keep each title at the top of its cell. */
+.impact-points > div {
+	align-content: start;
+}
+@media (max-width: 760px) {
+	.impact-points {
+		grid-template-columns: 1fr;
+	}
 }
 /* One treatment for every icon/title/copy block on the site: the icon in a
    medallion, the title in the display face so it out-ranks its paragraph, and
@@ -1815,14 +1831,9 @@ img {
 	}
 }
 @media (max-width: 850px) {
-	.mission-grid,
-	.impact-grid,
 	.story-grid,
 	.product-detail {
 		grid-template-columns: 1fr;
-	}
-	.mission-grid {
-		gap: 20px;
 	}
 	.event-strip,
 	.product-grid {
