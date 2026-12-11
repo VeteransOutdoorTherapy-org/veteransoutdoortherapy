@@ -920,8 +920,15 @@ img {
 .impact-grid .prose {
 	max-width: 620px;
 }
+/* Two across, so each long outcome shares a row with the other long one. */
 .impact-grid .value-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
 	margin-top: 0;
+}
+@media (max-width: 860px) {
+	.impact-grid .value-grid {
+		grid-template-columns: 1fr;
+	}
 }
 /* One treatment for every icon/title/copy block on the site: the icon in a
    medallion, the title in the display face so it out-ranks its paragraph, and
