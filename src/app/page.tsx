@@ -68,7 +68,7 @@ export default async function Home() {
 					</div>
 					<div className="mission-copy">
 						<p>
-							At {SITE_NAME}, we provide fully paid for Outdoor Adventures for America&apos;s heroes in a way to{" "}
+							At {SITE_NAME}, we provide fully funded Outdoor Adventures for America&apos;s heroes in a way to{" "}
 							<strong>honor the service of those who have faced combat</strong> and, in some cases, incurred the wounds of
 							War (We also serve <strong>Gold Star families</strong> and children). These outdoor experiences offer a unique
 							combination of physical activity, camaraderie, and emotional healing, allowing participants to reconnect with
